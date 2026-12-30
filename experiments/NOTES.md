@@ -40,3 +40,11 @@ Both run on GitHub's machines ("Explore" workflow), pushed by `request.json`.
 - It costs about 200 tokens a day. That is a few seconds on a laptop's graphics chip.
 - Weak spots: the model picks "night" as the look for everybody; its "law for you tomorrow" is often clumsy, and once got a sad fact wrong (it thought Ines had phoned "the boy"). Colours came out grey, so `bake.mjs` chooses colours and drawings by fixed rules. The three bodies in the lab page are my choice.
 - Better idea for the real thing: show the person the best three and let *them* pick the truest. That fixes the model's mistakes, and choosing what your day really was is the part that does you good.
+
+**Molting** (`natures.js`, live at `/lab/`, not linked from anywhere). Different bodies made the three worlds look like different projects, but they still played alike: things to touch. So a world can now also change what it is *for*. The things and the laws stay. As an instrument, everything is a note where it stands. As a game, the thing you mentioned most is what you catch. As a story, there is no picture at all, and the laws write themselves down as they happen ("The sister has gone as far as it can. The sister grows a little."). After that, the three really do look like different projects.
+- Honest limits: I wrote the three natures and chose who got which. A real version needs many more, and natures that breed (an instrument you can lose, a story you can play), or people will meet each other's worlds again.
+
+## Where this leads
+1. **Recommended:** one true thing a day becomes a law; you pick the truest of three; every week or so it molts. Proven in rough form above.
+2. **You write the laws yourself, in any words.** 9 of 16 obeyed with a 2.6 GB model and examples. Good as a power you earn later, not as the start.
+3. **It rewrites itself from nothing every night.** The purest version of the brief. Small models can't do it well yet: most pages break, and the ones that open are ugly.

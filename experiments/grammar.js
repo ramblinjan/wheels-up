@@ -43,7 +43,7 @@
   };
   g.point = n => { let p = first('points'); if (!p) p = A.make('points', { x: 440, y: 50, shape: 'text', size: 36, color: '#222', text: '0', n: 0 }); p.n = Math.max(0, p.n + n); p.text = String(p.n); };
   g.say = s => { const w = g.WHEN[s.when][0](s); let t = g.THEN[s.then][0](s); if (!w.includes(s.who)) t = t.replace(/^it /, `the ${s.who} `); return `${w}, ${t}.`.replace('.”.', '.”'); };
-  g.law = s => { s.id = ++g.count; const f = g.THEN[s.then][1]; g.WHEN[s.when][1](s, (t, o, p) => { if (t) f(s, t, o, p); }); };
+  g.law = s => { s.id = ++g.count; const f = g.THEN[s.then][1]; g.WHEN[s.when][1](s, (t, o, p) => { if (t) { W.onlaw?.(s, t, o); f(s, t, o, p); } }); (W.lawsG ||= []).push(s); };
   W.enactG = d => { W.laws.push({ id: W.laws.length + 1, name: '', src: '' }); W.enact('0', ''); g.things(d.things || []); for (const l of d.laws || []) g.law(l); };
   // the ground rules every world shares: things move the way they move
   g.start = () => { A.always(() => { quiet = A.pointer.down ? 0 : quiet + 1; for (const t of W.things) { const w = WAY[t.ways]; if (w && !t.held && !t.mate) w(t); if (!w) { t.vx *= .96; t.vy *= .96; } if (t.mate) { if (t.mate.dead) t.mate = null; else { const a = t.id; t.x += (t.mate.x + Math.cos(a) * (t.size + t.mate.size) * .8 - t.x) * .06; t.y += (t.mate.y + Math.sin(a) * (t.size + t.mate.size) * .8 - t.y) * .06; } } if (t.bit && t.age > 1.4) t.gone(); if (!w && !t.bit && !t.mate) { t.x = Math.max(t.size, Math.min(480 - t.size, t.x)); t.y = Math.max(t.size, Math.min(640 - t.size, t.y)); } } }); };

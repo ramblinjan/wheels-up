@@ -1,5 +1,5 @@
-<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=480"><title>World</title><body style="margin:0;overflow:hidden;background:#111"><script src="world.js"></script><script src="bodies.js"></script><script src="grammar.js"></script><script>
+<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=480"><title>World</title><body style="margin:0;overflow:hidden;background:#111"><script src="world.js"></script><script src="bodies.js"></script><script src="grammar.js"></script><script src="natures.js"></script><script>
 (() => { const q = new URLSearchParams(location.search); W.body = q.get('body') || 'paper'; const cv = document.querySelector('canvas'), fit = () => { const s = Math.min(innerWidth / 480, innerHeight / 640); cv.style.width = 480 * s + 'px'; cv.style.height = 640 * s + 'px'; }; fit(); onresize = fit;
-fetch('lives.json').then(r => r.json()).then(L => { const days = (L[q.get('who')] || []).slice(0, +q.get('day') || 1); W.enact('G.start()', 'ground'); W.name = days.map(d => { window.D = d; W.enact('G.things(D.things);for(const l of D.laws)G.law(l)', d.sentence); }); window.ready = 1; });
+fetch('lives.json').then(r => r.json()).then(L => { const days = (L[q.get('who')] || []).slice(0, +q.get('day') || 1); W.enact('G.start()', 'ground'); W.name = days.map(d => { window.D = d; W.enact('G.things(D.things);for(const l of D.laws)G.law(l)', d.sentence); }); W.molt(q.get('nature')); window.ready = 1; });
 onmessage = e => { if (e.data.body) W.body = e.data.body; if (e.data.say) W.tell(e.data.say); }; })();
 </script>
