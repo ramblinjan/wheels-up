@@ -1,0 +1,6 @@
+// The examples most like this law, by the words and word-pieces they share.
+import fs from 'fs'; const rd = f => fs.readFileSync(new URL(f, import.meta.url), 'utf8').trim().split('\n---\n').map(s => { const i = s.indexOf('\n'); return [s.slice(0, i), s.slice(i + 1)]; });
+export const EX = [...rd('./examples.txt'), ...rd('./examples2.txt')]; const SAME = { rise: 'up', drift: 'float', disappear: 'gone', vanish: 'gone', fade: 'dim', older: 'old', points: 'point', score: 'point', loves: 'love', born: 'make', appears: 'make', grows: 'grow', bigger: 'grow', larger: 'grow', hum: 'note', sound: 'note', sing: 'note', ring: 'note', music: 'note', hold: 'press', says: 'say', word: 'say', meets: 'meet', hits: 'meet', row: 'row' };
+const W = s => new Set((s.toLowerCase().match(/[a-z]+/g) || []).map(w => SAME[w] || w).map(w => w.length > 4 ? w.replace(/(ing|es|s|ed)$/, '') : w).map(w => SAME[w] || w)), D = {}; for (const [l] of EX) for (const w of W(l)) D[w] = (D[w] || 0) + 1;
+const idf = w => Math.log(1 + EX.length / (D[w] || .5)), B = EX.map(([l]) => W(l));
+export const near = (law, k = 14) => { const q = W(law); return EX.map((e, i) => { let a = 0, n = 0; for (const w of B[i]) { n += idf(w); if (q.has(w)) a += idf(w); } return [a / Math.sqrt(n), e]; }).sort((a, b) => b[0] - a[0]).slice(0, k).reverse().map(x => x[1]); };
