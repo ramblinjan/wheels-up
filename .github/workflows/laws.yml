@@ -1,0 +1,38 @@
+name: Teach the laws
+on:
+  push: { branches: [main], paths: [experiments/laws-request.json] }
+permissions: { contents: read }
+jobs:
+  teach:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { id: lfm350m, hf: LiquidAI/LFM2.5-350M, gguf: LiquidAI/LFM2.5-350M-GGUF/resolve/main/LFM2.5-350M-Q4_K_M.gguf, epochs: 3, batch: 8 }
+          - { id: lfm1.2b, hf: LiquidAI/LFM2.5-1.2B-Instruct, gguf: LiquidAI/LFM2.5-1.2B-Instruct-GGUF/resolve/main/LFM2.5-1.2B-Instruct-Q4_K_M.gguf, epochs: 2, batch: 4 }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.12' }
+      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers peft safetensors sentencepiece gguf huggingface_hub
+      - run: |
+          hf download ${{ matrix.hf }} --local-dir /tmp/base > /dev/null
+          DATA=lawdata MALLOC_ARENA_MAX=2 python mind/train.py /tmp/base /tmp/lora ${{ matrix.epochs }} 2e-4 16 ${{ matrix.batch }}
+          git clone -q --depth 1 https://github.com/ggml-org/llama.cpp /tmp/llama.cpp
+          mkdir -p experiments/out; for d in /tmp/lora/*/; do PYTHONPATH=/tmp/llama.cpp/gguf-py python /tmp/llama.cpp/convert_lora_to_gguf.py --base /tmp/base --outtype f16 --outfile "experiments/out/laws-${{ matrix.id }}-$(basename $d).gguf" "$d"; done
+      - run: |
+          cd experiments && npm i --no-save playwright-core
+          curl -sL --retry 5 -o l.tgz https://github.com/ggml-org/llama.cpp/releases/download/b12939/llama-b12939-bin-ubuntu-x64.tar.gz && mkdir l && tar xzf l.tgz -C l
+          curl -sL --retry 5 -o m.gguf https://huggingface.co/${{ matrix.gguf }}
+          S=$(find l -name llama-server | head -1); chmod +x $S; mkdir -p out
+          for L in none out/*.gguf; do
+            A=""; M=1; [ $L != none ] && A="--lora $L" && M=tuned
+            nohup $S -m m.gguf $A --port 9001 -c 16384 -np 2 -t 4 --jinja > server.log 2>&1 & P=$!
+            for i in $(seq 90); do curl -s localhost:9001/health | grep -q ok && break; sleep 1; done
+            echo "== $L"; N=4 node obey.mjs $M out/obey-$(basename $L .gguf).json; kill $P; sleep 3
+          done
+      - if: always()
+        uses: actions/upload-artifact@v6
+        with: { name: "${{ matrix.id }}", path: experiments/out, retention-days: 30 }

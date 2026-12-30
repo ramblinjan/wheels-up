@@ -2,7 +2,8 @@
 import sys, glob, json, random, time, torch
 from transformers import AutoTokenizer, AutoModelForCausalLM
 from peft import LoraConfig, get_peft_model
-from data import examples
+import importlib, os; sys.path += [os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'experiments')]
+examples = importlib.import_module(os.environ.get('DATA', 'data')).examples   # DATA=lawdata trains the laws experiment
 src, out = sys.argv[1:3]
 epochs = float(sys.argv[3]) if len(sys.argv) > 3 else 4
 lr = float(sys.argv[4]) if len(sys.argv) > 4 else 2e-4

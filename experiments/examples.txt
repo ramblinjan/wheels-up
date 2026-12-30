@@ -1,0 +1,101 @@
+Stones fall and stop at the ground.
+every(3, () => { if (all('stone').length < 12) make('stone', { x: random(20, 460), y: -10, color: '#777', size: 12 }); });
+always(() => { for (const s of all('stone')) { if (s.y < 620) s.vy += 0.1; else { s.vy = 0; s.y = 620; } } });
+---
+Touching the empty sky plants a flower there.
+on('tap', (x, y) => { make('flower', { x, y, color: pick(['#e06', '#f90', '#93c']), shape: 'star', size: 12 }); });
+---
+When I touch a flower it opens wider and rings.
+on('touch', t => { if (t.kind === 'flower') { t.grow(6); note(300 + t.size * 10, 1); } });
+---
+Leaves drift down and sway from side to side.
+always(() => { for (const l of all('leaf')) { l.vy = 0.6; l.vx = Math.sin(l.age * 2) * 0.8; } });
+---
+There are five stones in a row at the bottom, and each has its own note.
+for (let i = 0; i < 5; i++) make('stone', { x: 80 + i * 80, y: 580, size: 24, color: '#8a7f72', pitch: [262, 294, 330, 392, 440][i] });
+on('touch', t => { if (t.kind === 'stone') note(t.pitch, 0.8); });
+---
+The stone I touch lights up for a moment.
+on('touch', t => { if (t.kind === 'stone') { const was = t.was || (t.was = t.color); t.color = '#ffe27a'; after(0.5, () => { t.color = was; }); } });
+---
+When a leaf reaches the ground it disappears with a soft sound.
+always(() => { for (const l of all('leaf')) if (l.y > 630) { note(180, 0.5); l.gone(); } });
+---
+When a bird leaves the sky, another one comes in from the left.
+on('leave', t => { if (t.kind === 'bird') { t.gone(); make('bird', { x: -5, y: random(60, 300), vx: 1.2, shape: 'triangle', size: 9, color: '#345' }); } });
+---
+What I say turns into a cloud with my words on it.
+on('say', words => { make('cloud', { x: 240, y: 120, vx: 0.3, size: 26, color: '#ffffff', text: words, alpha: 0.9 }); });
+---
+The fox runs away from my finger.
+always(() => { for (const f of all('fox')) { if (f.distance(pointer) < 140) f.toward(pointer, -0.4); f.vx *= 0.95; f.vy *= 0.95; } });
+---
+Ducks follow the nearest boat.
+always(() => { for (const d of all('duck')) { const b = d.near('boat'); if (b && d.distance(b) > 40) d.toward(b, 0.08); d.vx *= 0.96; d.vy *= 0.96; } });
+---
+I am a small blue square that goes where my finger goes.
+make('me', { x: 240, y: 400, size: 12, color: '#2a6fd6', shape: 'square' });
+always(() => { const m = first('me'); if (m) { m.vx = (pointer.x - m.x) * 0.12; m.vy = (pointer.y - m.y) * 0.12; } });
+---
+If I catch a leaf I get a point, and the points are written at the top.
+make('points', { x: 240, y: 40, shape: 'text', size: 26, color: '#333', text: '0', n: 0 });
+on('meet', (a, b) => { const l = a.kind === 'leaf' ? a : b.kind === 'leaf' ? b : null, m = a.kind === 'me' || b.kind === 'me'; if (l && m) { l.gone(); const p = first('points'); p.n += 1; p.text = String(p.n); } });
+---
+When fire touches ice, both vanish and a puddle is left.
+on('meet', (a, b) => { const f = a.kind === 'fire' ? a : b.kind === 'fire' ? b : null, i = a.kind === 'ice' ? a : b.kind === 'ice' ? b : null; if (f && i) { make('puddle', { x: i.x, y: i.y, color: '#6ad', size: 22 }); f.gone(); i.gone(); } });
+---
+Everything bounces off the walls.
+always(() => { for (const t of all()) { if (t.x < t.size) { t.x = t.size; t.vx = Math.abs(t.vx); } if (t.x > 480 - t.size) { t.x = 480 - t.size; t.vx = -Math.abs(t.vx); } if (t.y < t.size) { t.y = t.size; t.vy = Math.abs(t.vy); } if (t.y > 640 - t.size) { t.y = 640 - t.size; t.vy = -Math.abs(t.vy); } } });
+---
+Two cats named Ash and Pip wander about.
+for (const n of ['Ash', 'Pip']) make('cat', { text: n, x: random(80, 400), y: random(200, 500), size: 16, color: '#554' });
+every(2, () => { for (const c of all('cat')) { c.vx = random(-1, 1); c.vy = random(-1, 1); } });
+always(() => { for (const c of all('cat')) { c.x = Math.max(20, Math.min(460, c.x)); c.y = Math.max(20, Math.min(620, c.y)); } });
+---
+The owl says something wise now and then.
+every(8, () => { for (const o of all('owl')) o.say(pick(['Slow is also a direction.', 'Ask the smaller question.', 'You were here yesterday.'])); });
+---
+In the morning the sky is pink and at night it is black.
+always(() => { const h = hour(); if (h > 5 && h < 11) { sky('#f7cfd0'); ink('#333'); } else if (h > 20 || h < 5) { sky('#07070c'); ink('#eee'); } else { sky('#cfe6f5'); ink('#333'); } });
+---
+Candles burn down slowly and then go out.
+always(() => { for (const c of all('candle')) { c.size -= 0.01; c.alpha = Math.min(1, c.size / 8); if (c.size < 1) c.gone(); } });
+---
+When there are eight candles, they all go out together and a bell rings.
+always(() => { const c = all('candle'); if (c.length >= 8) { for (const t of c) t.gone(); note(523, 3); } });
+---
+While I hold my finger down, everything stands still.
+always(() => { if (pointer.down) for (const t of all()) { t.x -= t.vx; t.y -= t.vy; } });
+---
+Every so often a mushroom glows, and I have to touch it before it stops.
+every(4, () => { const m = pick(all('mushroom')); if (m && !m.glow) { const was = m.color; m.glow = true; m.color = '#fff27a'; after(2, () => { if (m.glow) { m.glow = false; m.color = was; say('missed'); } }); m.was = was; } });
+on('touch', t => { if (t.kind === 'mushroom' && t.glow) { t.glow = false; t.color = t.was; say('yes'); note(660, 0.4); } });
+---
+A ghost that is alone looks for another ghost.
+always(() => { for (const g of all('ghost')) { const o = g.near('ghost'); if (o && g.distance(o) > 90) g.toward(o, 0.04); g.vx *= 0.98; g.vy *= 0.98; } });
+---
+There is one green lantern that never moves and never leaves.
+make('lantern', { x: 400, y: 100, color: '#2f9e5a', size: 18, keep: true });
+always(() => { for (const l of all('lantern')) if (l.keep) { l.x = 400; l.y = 100; l.vx = 0; l.vy = 0; } });
+---
+Whenever a note sounds, a ring spreads out from the middle.
+on('note', f => { make('ripple', { x: 240, y: 320, size: 4, shape: 'ring', color: '#88a', alpha: 0.8 }); });
+always(() => { for (const r of all('ripple')) { r.size += 2; r.alpha -= 0.01; if (r.alpha <= 0) r.gone(); } });
+---
+Every five points, the wind gets stronger.
+mem.wind = 0.2;
+always(() => { const p = first('points'); mem.wind = 0.2 + Math.floor((p ? p.n : 0) / 5) * 0.3; for (const l of all('leaf')) l.x += mem.wind; });
+---
+A train goes along the top and stops at every station.
+make('train', { x: -20, y: 80, vx: 1.5, shape: 'square', size: 16, color: '#a33' });
+always(() => { for (const t of all('train')) { const s = all('station').find(s => Math.abs(s.x - t.x) < 2 && t.last !== s.id); if (s && !t.wait) { t.last = s.id; t.wait = true; t.vx = 0; after(1.5, () => { t.wait = false; t.vx = 1.5; }); } if (t.x > 500) { t.x = -20; t.last = null; } } });
+---
+Bees grow while they are near a flower and shrink when they are not.
+always(() => { for (const b of all('bee')) { const f = b.near('flower'); if (f && b.distance(f) < 60) b.size = Math.min(30, b.size + 0.05); else b.size = Math.max(4, b.size - 0.05); } });
+---
+I can draw: my finger leaves a line behind it.
+on('move', (x, y) => { if (pointer.down) make('mark', { x, y, size: 3, color: '#223' }); });
+---
+Three doors stand in the middle, and only one of them is right.
+const right = Math.floor(random(3)); for (let i = 0; i < 3; i++) make('door', { x: 120 + i * 120, y: 330, shape: 'square', size: 34, color: '#7a4b2a', right: i === right });
+on('touch', t => { if (t.kind === 'door') { if (t.right) { t.color = '#e8b93c'; t.say('Come in.'); note(523, 1); } else { t.color = '#444'; t.say('Not this one.'); note(130, 0.6); } } });
