@@ -19,13 +19,16 @@ jobs:
           - { id: wild-ines, gguf: unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf, cmd: "node wild.mjs ines out 12" }
           - { id: wild-walt, gguf: unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf, cmd: "node wild.mjs walt out 12" }
           - { id: wild-priya, gguf: unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf, cmd: "node wild.mjs priya out 12" }
+          - { id: laws-qwen2b, gguf: unsloth/Qwen3.5-2B-GGUF/resolve/main/Qwen3.5-2B-Q4_K_M.gguf, cmd: "(node laws.mjs priya out & node laws.mjs walt out & wait); node dares.mjs > out/dares.txt" }
+          - { id: laws-gemma-e2b, gguf: unsloth/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-Q4_K_M.gguf, cmd: "(node laws.mjs priya out & node laws.mjs walt out & wait); node dares.mjs > out/dares.txt" }
+          - { id: laws-lfm8b-moe, gguf: LiquidAI/LFM2.5-8B-A1B-GGUF/resolve/main/LFM2.5-8B-A1B-Q4_K_M.gguf, cmd: "(node laws.mjs priya out & node laws.mjs walt out & wait); node dares.mjs > out/dares.txt" }
+          - { id: laws-qwen4b, gguf: unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf, cmd: "(node laws.mjs priya out & node laws.mjs walt out & wait); node dares.mjs > out/dares.txt" }
     steps:
       - uses: actions/checkout@v4
       - name: Model and server
-        env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           cd experiments && npm i --no-save playwright-core
-          mkdir l && gh release download -R ggml-org/llama.cpp -p '*bin-ubuntu-x64.tar.gz' -O l.tgz && tar xzf l.tgz -C l
+          mkdir l && curl -sL --retry 5 -o l.tgz https://github.com/ggml-org/llama.cpp/releases/download/b12939/llama-b12939-bin-ubuntu-x64.tar.gz && tar xzf l.tgz -C l
           curl -sL --retry 5 -o m.gguf https://huggingface.co/${{ matrix.gguf }}
           S=$(find l -name llama-server | head -1); chmod +x $S
           nohup $S -m m.gguf --port 9001 -c 24576 -np 2 -t 4 --jinja --reasoning-budget 0 > server.log 2>&1 &
