@@ -1,1 +1,1 @@
-{"name":"big","model":"LiquidAI/LFM2.5-1.2B-Instruct","epochs":3,"lr":0.00015,"rank":16,"batch":4}
+{"name":"big","model":"LiquidAI/LFM2.5-1.2B-Instruct","epochs":3,"lr":0.00015,"rank":16,"batch":4,"try":2}

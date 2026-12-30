@@ -17,7 +17,7 @@ jobs:
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install transformers peft safetensors sentencepiece gguf huggingface_hub
       - run: |
           eval "$(python -c "import json;[print(f'{k.upper()}={v}') for k,v in json.load(open('mind/request.json')).items()]")"
-          hf download "$MODEL" --local-dir /tmp/base --include '*.safetensors' '*.json' '*.jinja'
+          hf download "$MODEL" --local-dir /tmp/base
           free -g; MALLOC_ARENA_MAX=2 python mind/train.py /tmp/base /tmp/lora "$EPOCHS" "$LR" "$RANK" "$BATCH"
           git clone -q --depth 1 https://github.com/ggml-org/llama.cpp /tmp/llama.cpp
           for d in /tmp/lora/*/; do PYTHONPATH=/tmp/llama.cpp/gguf-py python /tmp/llama.cpp/convert_lora_to_gguf.py --base /tmp/base --outtype f16 --outfile "/tmp/$NAME-$(basename $d).gguf" "$d"; done
