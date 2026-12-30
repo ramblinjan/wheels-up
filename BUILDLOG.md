@@ -15,9 +15,9 @@ How it is meant to work:
 
 Plan, in order:
 
-1. Prove the pipeline: tiny LoRA on LFM2.5-350M, converted to GGUF, base plus adapter loaded by wllama in a browser. (Now.)
-2. Write the training examples (`mind/data/cards.txt` first: origin, name, what it is, nature, body, loves, fears, first words), train, compare with the untrained model. Untrained, the 350M rambles and the 1.2B is bland.
-3. Creature body generator and island, replacing NOON in `public/`. The workflow's test step runs NOON tests and must change with it.
+1. Done: pipeline, bodies, island, life, first version live.
+2. **Now:** better voices. 757 examples in `mind/data`. Adapters: `public/mind/small.gguf` (350M) and `big.gguf` (1.2B, from the "Train a mind" workflow's artifact; when it is in place set `BIG = true` in `public/js/mind.js`).
+3. Judge and pick between several candidates per hatch; check conversations answer the question.
 4. Test day one, day two and day ten as seriously as the visuals. Mac and phone sizes.
 5. README, deploy, delete the hourly restart task.
 
@@ -40,3 +40,10 @@ A hall in the desert near Yuma, Arizona (32.7 N, 114.6 W), the sunniest place on
 - **19:00 to 19:18** Built it: story, 113 pages of film, the two sheets, the sun and moon (checked against Astropy: within 0.02 degrees), a hall you can walk round, moonlit pages, eclipse crescents, a workshop that makes sheets for your own dates, and a synthesiser. An independent ray tracer read the messages back out of the exported cutting files.
 - **19:18** Jan peeked. "An interesting experience", but not something to engage with, or come back to every day. Fair: I had built something to admire. Changing course.
 - **19:27** Chose Daylings. Tested two small language models without training: neither has a voice worth meeting. Wrote 126 creatures by hand as the first training examples.
+- **19:30 to 20:05** Pipeline proven: a one-epoch adapter for the 350M model, converted to GGUF, loads next to the base model in wllama in a browser. Static embeddings cut to 3 MB turn any phrase into a look. Creatures, island, simulated time, minds, news, book, sharing. First playable version live.
+- Bodies are distance functions meshed on the spot. First render of sixteen of them looked better than I'd dared to hope, and I have changed little since.
+- The simulated-month test earned its keep at once: its first run showed an island of permanent quarrels, almost no friends and no children.
+- **20:05** The larger model's training ran out of memory and died quietly. I noticed late, because I was reading the log's last line and not its clock.
+- **20:11** Mac test (M1, Chrome): 60 frames a second with 13 creatures, words ready 20 s after asking, about 100 tokens a second, replies in under a second. What the small model says is the weak spot. Pixel density never recovered after a stall; fixed.
+- **20:11** Two good questions from Jan: what is the wow factor, and what here has nobody done before? Prior art found while answering: **MoodMons** (a sentence hatches a pixel monster for your day), **GlubLM** (a tiny pet model in the browser), **Kotodama Diary** (words shape a pet). So "a sentence hatches a creature" is taken. What nobody seems to have done is *meaning as heredity*: two ideas have a child that stands between them. That was a feature that turned up in week two. Now it is the end of the first two minutes, and once a day you can introduce any two yourself.
+- **20:15** Training the 1.2B model on a GitHub runner (`mind/request.json` triggers it; the adapters come out as an artifact), while the 350M trains here on 757 examples.
