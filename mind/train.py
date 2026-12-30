@@ -8,6 +8,7 @@ epochs = float(sys.argv[3]) if len(sys.argv) > 3 else 4
 lr = float(sys.argv[4]) if len(sys.argv) > 4 else 2e-4
 rank = int(sys.argv[5]) if len(sys.argv) > 5 else 16
 torch.manual_seed(1); random.seed(1)
+torch.set_num_threads(int(__import__('os').environ.get('THREADS', 4)))
 tok = AutoTokenizer.from_pretrained(src)
 model = AutoModelForCausalLM.from_pretrained(src, dtype=torch.float32)
 model.config.use_cache = False

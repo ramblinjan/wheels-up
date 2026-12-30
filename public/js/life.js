@@ -4,7 +4,7 @@ import { cross, dec, vec, simto } from './genome.js';
 export const HOUR = 36e5, DAY = 24 * HOUR, AWAKE = 12;
 export const dayKey = t => { const d = new Date(t - 4 * HOUR); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 export const dayNo = (s, t) => Math.round((Date.parse(dayKey(t)) - Date.parse(dayKey(s.born))) / DAY) + 1;
-export const fresh = now => ({ v: 1, born: now, seen: now, seed: Math.floor(Math.random() * 1e9), n: 0, eggs: 3, eggDay: dayKey(now), all: [], nest: [], log: [], items: [], wish: null, wishDay: '', set: {} });
+export const fresh = now => ({ v: 1, born: now, seen: now, seed: Math.floor(Math.random() * 1e9), n: 0, eggs: 2, eggDay: dayKey(now), all: [], nest: [], log: [], items: [], wish: null, wishDay: '', set: {} });
 export const get = (s, id) => s.all.find(c => c.id === id);
 export const living = s => s.all.filter(c => !c.guest), awake = s => s.all.filter(c => !c.rooted && !c.guest);
 
@@ -46,6 +46,8 @@ function hatchNest(s, t, r) {
     setRel(a, c, 0.8); setRel(b, c, 0.8); a.kid = b.kid = t; note(s, e.due, 'born', c.id, a.id, 'hatched'); void r;
   }
 }
+/** two of them have a child now, because somebody introduced them */
+export function union(s, a, b, now) { const { g, near } = cross(a.g, b.g, s.seed + s.n * 31 + a.id * 7 + b.id), c = add(s, { at: now, day: dayKey(now), text: '', near, g, parents: [a.id, b.id], gen: Math.max(a.gen || 0, b.gen || 0) + 1 }); setRel(a, b, Math.max(rel(a, b), 0.9)); setRel(a, c, 0.8); setRel(b, c, 0.8); a.kid = b.kid = now; s.pairDay = dayKey(now); return c; }
 /** let the time between two moments happen */
 export function pass(s, from, to) {
   const start = s.log.length ? s.log[s.log.length - 1] : null, r = rng(s.seed ^ Math.floor(from / 6e4)), step = 3 * HOUR, out = [], n0 = new Set(s.log); void start;
@@ -90,5 +92,6 @@ export function knows(s, c, now, text = '') {
   if (mine[0]) out.push(`has a child called ${mine[mine.length - 1].name}`); if (best && best[1] > 0.5 && !mine.includes(best[0])) out.push(`friends with ${best[0].name}`); if (worst && worst[1] < -0.1) out.push(`quarrelled with ${worst[0].name}`);
   const v = text && vec(text), m = c.mem.filter(m => now - m.t > 2 * HOUR).map(m => ({ m, s: (v ? simto(v, vec(m.w)) : 0) + 0.5 * Math.exp(-(now - m.t) / (3 * DAY)) })).sort((a, b) => b.s - a.s)[0];
   if (m && (m.s > 0.35)) out.push(`the person said ${ago(m.m.t, now)}: ${m.m.w.toLowerCase().replace(/[.!]+$/, '')}`);
+  const h = new Date(now).getHours(), w = weatherOf(now); if (out.length < 3 && (h >= 23 || h < 4)) out.push('it is late at night'); else if (out.length < 3 && (w === 'rain' || w === 'snow')) out.push(`it is ${w === 'rain' ? 'raining' : 'snowing'} on the island`);
   return out.slice(0, 3);
 }

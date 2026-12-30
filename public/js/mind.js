@@ -4,8 +4,8 @@ import { vec, simto } from './genome.js';
 import { rng } from './util.js';
 const HF = 'https://huggingface.co/LiquidAI/';
 export const MODELS = {
-  small: { name: 'a small mind', mb: 229, url: HF + 'LFM2.5-350M-GGUF/resolve/main/LFM2.5-350M-Q4_K_M.gguf', lora: 'mind/small.gguf', tries: 3 },
-  big: { name: 'a bigger mind', mb: 731, url: HF + 'LFM2.5-1.2B-Instruct-GGUF/resolve/main/LFM2.5-1.2B-Instruct-Q4_K_M.gguf', lora: 'mind/big.gguf', tries: 2 },
+  small: { name: 'a small mind', mb: 229, url: HF + 'LFM2.5-350M-GGUF/resolve/main/LFM2.5-350M-Q4_K_M.gguf', lora: 'mind/small.gguf', tries: 5 },
+  big: { name: 'a bigger mind', mb: 731, url: HF + 'LFM2.5-1.2B-Instruct-GGUF/resolve/main/LFM2.5-1.2B-Instruct-Q4_K_M.gguf', lora: 'mind/big.gguf', tries: 3 },
 };
 export const BIG = false;   // the larger adapter is still being trained
 export const guess = () => !BIG || /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || (navigator.deviceMemory || 8) < 8 || (navigator.hardwareConcurrency || 4) < 6 ? 'small' : 'big';
@@ -43,7 +43,7 @@ export class Mind {
   /** how good is this card? It must be complete, about the right thing, and not one of the examples it learned from */
   judge(o, about, taken) {
     if (!o.name || !o.what || !o.says || !o.nature || !o.loves || !o.fears) return -9; let s = 0; const all = `${o.what} ${o.nature} ${o.says}`;
-    if (o.name.length > 26 || o.name.split(' ').length > 5) s -= 1.5; if (o.says.length > 170 || o.says.length < 6) s -= 1; if (o.what.length > 90) s -= 1; if (loopy(o.says)) s -= 2; if (taken.has(o.name.toLowerCase())) s -= 3; if (/\b(i'm sorry|i'm not)\b.*\1/i.test(o.says)) s -= 0.4;
+    if (o.name.length > 26 || o.name.split(' ').length > 5) s -= 1.5; if (o.says.length > 170 || o.says.length < 6) s -= 1; if (o.what.length > 90) s -= 1; if (loopy(o.says)) s -= 2; const sent = o.says.toLowerCase().split(/[.!?]+/).map(x => x.trim()).filter(Boolean); if (new Set(sent).size < sent.length) s -= 1.2; if (/^(i'm here|i am here)/i.test(o.says)) s -= 0.5; if (o.what.toLowerCase().includes(o.name.toLowerCase())) s -= 0.3; if (taken.has(o.name.toLowerCase())) s -= 3; if (/\b(i'm sorry|i'm not)\b.*\1/i.test(o.says)) s -= 0.4;
     s += 1.6 * simto(about, vec(all)) + 0.5 * simto(about, vec(o.name)); if (/^(a|an|the) /.test(o.what)) s += 0.2; return s;
   }
   async best(turns, about, taken, tries) {
