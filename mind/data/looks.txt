@@ -1,0 +1,217 @@
+# words | colour colour pattern cover shape size legs eyes part gait
+apple, strawberry, cherry, tomato, raspberry | red green freckles smooth ball small 2 wide leaf hop
+orange, tangerine, satsuma, peach, apricot | orange cream freckles smooth ball small 2 wide leaf hop
+banana, lemon, custard, pineapple, mango | yellow brown freckles smooth drop small 2 wide leaf waddle
+grape, plum, blueberry, blackberry, aubergine | plum green fade smooth ball tiny 4 soft leaf hop
+broccoli, cabbage, lettuce, salad, spinach, vegetables | green moss freckles moss drop small 4 narrow leaf walk
+carrot, pumpkin, sweet potato, squash | orange green stripes smooth drop small 2 soft leaf waddle
+mushroom, toadstool, truffle, fungus | brown cream spots smooth drop small 1 sleepy cap hop
+bread, toast, bun, bagel, baguette, bakery, baking | brown cream stripes smooth loaf small 4 soft steam waddle
+cake, cupcake, birthday cake, dessert, pudding | pink cream rings smooth tower small 3 wide flame waddle
+chocolate, brownie, fudge, cocoa | brown cream plain smooth box tiny 4 sleepy none slither
+ice cream, sorbet, gelato, milkshake, ice lolly | pink white rings wet drop small 2 wide cap waddle
+cheese, butter, fondue | amber cream spots smooth box small 4 sleepy none waddle
+pizza, lasagne, pasta, spaghetti, noodles, ramen | amber red spots wet flat small 5 wide steam scuttle
+soup, stew, curry, chilli, casserole, gravy | orange brown freckles wet ball middling 2 soft steam waddle
+sushi, rice, dumplings, tofu | white moss rings smooth loaf tiny 2 soft none waddle
+egg, omelette, boiled egg, fried egg | white yellow spots smooth ball small 2 wide none roll
+burger, sausage, bacon, steak, meat, barbecue | rust brown stripes wet loaf small 4 narrow steam waddle
+coffee, espresso, latte, caffeine | brown cream fade smooth drop small 6 wide steam scuttle
+tea, cup of tea, teapot, biscuit | amber cream plain smooth ball small 2 soft steam waddle
+wine, champagne, cocktail, whisky, pub, drunk | plum gold fade glass tall small 2 sleepy none waddle
+beer, cider, ale | gold white freckles glass tower small 2 sleepy cap waddle
+hangover, headache, migraine | grey violet fade wet lump middling 2 sleepy spikes slither
+honey, syrup, jam, marmalade | amber gold fade wet drop tiny 0 sleepy none slither
+sugar, sweets, candy, lollipop, bubblegum | pink sky stripes smooth ball tiny 2 wide antenna hop
+salt, pepper, spice, ginger, garlic, onion | cream sand freckles paper ball tiny 2 narrow tail waddle
+breakfast, brunch, pancakes, waffles, porridge | gold cream patches smooth flat small 4 wide steam hop
+lunch, sandwich, picnic, crisps, snack | amber green checks paper box small 4 wide none waddle
+dinner, cooking, kitchen, recipe, roast | orange brown patches metal lump middling 3 soft steam waddle
+hungry, starving, fasting, diet | grey sand plain smooth tall small 2 wide none walk
+dog, puppy, my dog, labrador, spaniel, terrier | brown cream patches fuzz loaf middling 4 wide ears scuttle
+cat, kitten, my cat, tabby | orange cream stripes fuzz loaf small 4 narrow ears walk
+rabbit, bunny, hare, hamster, guinea pig, mouse | sand white patches fuzz ball tiny 4 wide ears hop
+horse, pony, donkey, zebra | brown cream patches fuzz tall middling 4 soft ears walk
+cow, bull, buffalo, ox | black white patches fuzz box big 4 soft horns walk
+pig, piglet, hog, ham | pink rose plain smooth loaf middling 4 soft ears waddle
+sheep, lamb, goat, wool, knitting, yarn | white cream freckles fuzz lump middling 4 soft horns waddle
+chicken, hen, rooster, turkey, duck, goose, swan | white orange plain fuzz drop small 2 narrow wings waddle
+bird, robin, sparrow, finch, wren, birdsong, blackbird | brown red patches fuzz ball tiny 2 wide wings hop
+crow, raven, magpie, jackdaw | black violet plain smooth loaf small 2 narrow wings hop
+owl, hawk, eagle, falcon | brown amber freckles fuzz tall small 2 wide wings hop
+parrot, peacock, flamingo, hummingbird | teal pink patches fuzz tall small 2 wide wings walk
+penguin, puffin, seagull, pelican | black white patches smooth loaf small 2 wide fin waddle
+fish, goldfish, salmon, trout, fishing | orange white rings wet drop small 0 wide fin drift
+shark, whale, dolphin, orca | slate white fade wet long big 0 sleepy fin slither
+octopus, squid, jellyfish, anemone, coral | violet pink spots wet ball middling 8 soft none drift
+crab, lobster, prawn, shrimp, scorpion | red orange freckles smooth flat small 8 narrow horns scuttle
+turtle, tortoise, snail, slug | moss brown rings stone flat small 4 sleepy shell walk
+frog, toad, newt, pond | green lime spots wet loaf tiny 4 wide none hop
+snake, lizard, crocodile, gecko, iguana | green moss checks smooth long middling 4 narrow tail slither
+dragon, wyvern, dinosaur, t rex, monster, godzilla | green rust stripes stone tall big 2 narrow spikes walk
+worm, caterpillar, maggot, centipede | pink lime rings smooth long tiny 8 soft antenna slither
+butterfly, moth, dragonfly, fairy | sky violet spots paper drop tiny 4 wide wings float
+bee, wasp, hornet, bumblebee | amber black stripes fuzz ball tiny 6 wide wings float
+spider, tarantula, cobweb | black brown freckles fuzz ball tiny 8 soft none scuttle
+ant, beetle, ladybird, bug, insect, cockroach | red black spots smooth ball tiny 6 wide antenna scuttle
+mosquito, fly, flea, tick, midge | grey black stripes glass drop tiny 6 narrow wings float
+bear, teddy bear, panda, gorilla | brown cream patches fuzz lump big 4 soft ears waddle
+fox, wolf, coyote, badger, raccoon | rust white patches fuzz long small 4 narrow tail scuttle
+lion, tiger, leopard, cheetah, jaguar | amber brown stripes fuzz long big 4 narrow ears walk
+elephant, hippo, rhino, mammoth | grey slate plain stone lump big 4 soft ears walk
+giraffe, camel, llama, alpaca, ostrich | sand brown patches fuzz tower big 4 sleepy ears walk
+monkey, ape, sloth, koala | brown sand patches fuzz ball middling 4 soft tail walk
+hedgehog, porcupine, cactus, thistle, thorn | green brown freckles smooth ball small 4 narrow spikes scuttle
+bat, vampire, halloween, dracula | black plum plain fuzz drop small 2 narrow wings float
+rat, squirrel, ferret, weasel, chipmunk, otter | brown grey stripes fuzz long tiny 4 wide tail scuttle
+unicorn, magic, wizard, witch, spell, fairy tale | violet gold freckles glow tall middling 4 wide horns walk
+ghost, haunted, spirit, spooky, phantom | white violet fade glass drop middling 0 soft none float
+zombie, skeleton, corpse, mummy, bones | moss grey patches wet tall middling 2 sleepy none walk
+robot, android, machine, cyborg, computer | slate teal plain metal box middling 3 wide antenna walk
+alien, ufo, martian, extraterrestrial | lime violet spots glow drop middling 5 wide antenna float
+pirate, treasure, ship, sailor | navy red stripes smooth drop middling 3 narrow sail waddle
+superhero, hero, champion, winner | red blue plain smooth tall middling 2 narrow crown hop
+king, queen, prince, princess, castle, royal | gold violet checks smooth tower middling 4 soft crown walk
+knight, sword, armour, battle, viking | slate red checks metal box middling 2 narrow horns walk
+clown, circus, joke, comedy, laughing | red yellow spots smooth ball middling 2 wide cap roll
+angel, heaven, prayer, church, god | white gold fade glow drop middling 0 soft crown float
+devil, hell, demon, evil, satan | red black fade smooth tall middling 2 narrow horns walk
+sun, sunshine, sunny day, sunrise, summer | gold orange fade glow star middling 5 wide none roll
+sunset, dusk, twilight, evening | orange violet fade glow flat middling 0 sleepy none drift
+moon, moonlight, full moon, crescent | white grey spots stone ball middling 0 sleepy none float
+stars, starlight, constellation, galaxy, milky way | navy white freckles glow star small 5 wide none float
+space, universe, planet, cosmos, astronomy | navy violet freckles glow ball middling 0 soft crown float
+night, midnight, darkness, dark, shadow | navy black plain fuzz lump big 4 wide ears slither
+dawn, morning, daybreak, waking up early | rose gold fade glow drop small 2 sleepy flower walk
+sky, blue sky, air, breath, breeze | sky white fade cloud lump middling 0 soft none drift
+cloud, clouds, fog, mist, overcast | white grey fade cloud lump middling 4 sleepy none float
+rain, raining, drizzle, shower, puddle, wet | teal slate freckles wet drop small 4 soft umbrella hop
+storm, thunder, lightning, hurricane, tornado | slate violet patches cloud lump big 2 narrow raincloud waddle
+rainbow, pride, prism, colours, paint | pink teal rings glow long middling 6 wide none slither
+snow, snowman, blizzard, winter, frost, ice, cold | white sky freckles cloud lump middling 4 soft cap waddle
+wind, windy, gale, kite, balloon | sky red stripes cloud drop small 0 wide tail drift
+heat, heatwave, hot, sweating, desert | orange sand fade wet flat middling 4 sleepy none slither
+spring, blossom, garden, gardening, bloom | pink green freckles moss drop small 3 soft flower walk
+autumn, fall, leaves, october, harvest | rust amber patches paper tall middling 2 sleepy leaf walk
+sea, ocean, waves, tide, beach, swimming | blue teal fade wet long big 0 soft fin slither
+river, stream, waterfall, lake, canal | teal blue stripes wet long middling 0 soft none slither
+island, holiday, vacation, tropical, palm tree | sand teal stripes smooth loaf middling 4 sleepy leaf waddle
+sand, sandcastle, dune, dust, dirt, mud | sand brown freckles stone tower small 4 wide sail waddle
+mountain, hill, cliff, climbing, hiking, rock, stone | grey moss patches stone lump big 4 narrow none walk
+volcano, lava, eruption, explosion, bomb | slate red patches stone drop big 4 narrow flame walk
+fire, flame, campfire, bonfire, burning, candle | orange red fade glow drop small 3 wide flame hop
+smoke, ash, cigarette, smoking, vape | grey white fade cloud tall small 0 sleepy steam drift
+tree, forest, wood, oak, pine, jungle | green brown stripes moss tall big 3 sleepy leaf walk
+flower, rose, daisy, tulip, sunflower, bouquet, florist | pink green freckles smooth tall small 3 soft flower walk
+grass, lawn, meadow, field, farm | green lime freckles moss loaf middling 4 sleepy flower walk
+moss, fern, ivy, weed, houseplant, plant | moss green patches moss lump small 4 soft leaf walk
+seed, bean, acorn, nut, potato, root | brown sand freckles stone lump tiny 2 sleepy leaf waddle
+diamond, crystal, gem, jewel, ring, engagement | sky white checks glass star small 4 wide none walk
+gold, money, rich, coin, lottery, payday, salary | gold green checks metal ball small 4 narrow none roll
+debt, bills, rent, tax, bank, broke | grey sand checks paper box middling 6 narrow book walk
+iron, steel, metal, tool, hammer, nail, screwdriver | slate rust plain metal box small 4 narrow none walk
+house, home, moving house, flat, apartment, roof | brown red checks stone box middling 4 soft key walk
+door, window, key, lock, wall | amber brown plain smooth box small 2 narrow key walk
+bed, pillow, blanket, duvet, nap, sleep, sleepy | white violet stripes cloud loaf middling 4 sleepy ears slither
+tired, exhausted, burnout, fatigue, long day | slate plum fade fuzz loaf middling 4 sleepy ears slither
+insomnia, can't sleep, nightmare, awake | navy amber rings fuzz tall small 2 wide ears walk
+dream, dreaming, imagination, wish | violet pink fade cloud drop middling 0 sleepy none float
+chair, sofa, table, desk, furniture | brown blue plain stone box middling 4 soft none walk
+lamp, light, lighthouse, torch, lightbulb | white yellow rings metal tower middling 3 wide lamp walk
+clock, time, alarm, late, deadline, waiting, queue | red white plain metal ball small 2 wide bell hop
+phone, screen, internet, email, website, app, scrolling | blue pink checks glow flat small 6 wide antenna scuttle
+television, film, cinema, netflix, series | navy pink checks glow box middling 4 sleepy antenna walk
+video game, gaming, playing games, chess, puzzle | violet lime checks glow box small 4 wide antenna hop
+book, reading, library, novel, story, writing, poem | brown cream stripes paper box middling 4 narrow book walk
+school, homework, exam, test, university, studying | white blue stripes paper box middling 4 wide book walk
+teacher, lesson, class, lecture | green navy plain smooth tall middling 2 narrow book walk
+work, job, office, boss, meeting, career, monday | navy grey stripes smooth tall middling 2 narrow book walk
+got a new job, promotion, success, passed my exam, graduated | gold pink freckles glow star small 5 wide crown hop
+fired, lost my job, failed, failure, mistake | grey red patches paper lump small 2 soft none waddle
+email inbox, spreadsheet, paperwork, form, admin | white red checks paper flat small 8 narrow wings scuttle
+weekend, friday, day off, bank holiday, party | amber pink spots glow ball middling 4 wide crown hop
+music, song, singing, choir, band, concert | plum gold rings smooth long middling 5 wide bell hop
+piano, violin, cello, orchestra, guitar, drum | brown amber stripes smooth drop middling 3 soft tail walk
+dance, dancing, disco, club, ballet | pink gold checks metal star middling 2 wide lamp hop
+art, painting, drawing, museum, sculpture | cream blue patches stone tower middling 4 sleepy crown walk
+photo, camera, photograph, memory, old photograph | sand brown fade paper flat small 2 soft none walk
+nostalgia, childhood, remembering, the past, grandparents | orange brown fade glow box small 2 soft tail waddle
+football, soccer, match, goal, team, rugby, cricket | red white stripes fuzz ball small 2 wide cap roll
+running, run, marathon, gym, workout, exercise, jogging | red white stripes wet tall small 2 wide ears scuttle
+cycling, bicycle, bike, skateboard, scooter | teal red stripes metal long small 2 wide wheel scuttle
+car, driving, traffic, taxi, road, motorway, truck | red slate stripes metal long middling 4 narrow wheel scuttle
+train, bus, tram, underground, commute, station | red amber stripes metal long middling 8 soft wheel slither
+plane, flight, airport, flying, helicopter, travel | white blue stripes metal long middling 3 wide wings float
+rocket, launch, nasa, astronaut, spaceship | white orange stripes metal tower big 3 wide flame hop
+boat, sailing, submarine, ferry, canoe | white blue stripes wet long middling 0 wide sail drift
+city, london, new york, street, crowd, skyscraper | slate amber checks stone tower big 4 narrow lamp walk
+shopping, shop, supermarket, buying clothes, sale | pink amber checks paper box small 4 wide none scuttle
+clothes, dress, jumper, coat, scarf | plum rose stripes fuzz lump middling 2 soft none walk
+shoes, socks, boots, slippers, glove, hat | red white stripes fuzz loaf tiny 2 wide tail hop
+haircut, hair, beard, wig | brown orange patches fuzz ball small 2 wide cap walk
+bath, shower, soap, bubbles, washing | sky white spots glass ball small 4 soft none float
+cleaning, laundry, tidy, hoovering, chores, washing up | white teal plain glass drop middling 3 wide flower waddle
+toilet, poo, fart, wee, burp | brown moss fade wet lump small 2 soft steam waddle
+sick, ill, flu, cold, fever, vomit, covid | lime grey spots wet lump small 4 sleepy none slither
+doctor, hospital, nurse, medicine, surgery, dentist | white teal plain smooth tall middling 3 wide lamp walk
+pain, injury, broken leg, back pain, knee | red sand patches smooth lump small 1 narrow spikes hop
+pregnant, baby, birth, newborn, my daughter, my son | cream rose fade cloud ball small 2 soft none roll
+mum, mother, grandmother, nan, aunt | pink amber freckles fuzz ball middling 2 soft flower waddle
+dad, father, grandfather, uncle | brown navy checks fuzz lump big 2 soft ears waddle
+brother, sister, twin, cousin, family | orange blue patches fuzz drop middling 4 wide cap scuttle
+friend, best friend, friendship, neighbours, reunion | amber teal patches fuzz ball middling 2 soft bell waddle
+love, in love, boyfriend, girlfriend, husband, wife, romance | red rose fade glow ball middling 4 soft ears waddle
+kiss, date, crush, flirting, valentine, hug | rose red spots fuzz ball small 2 soft antenna hop
+wedding, marriage, anniversary, bride | white rose rings smooth tower big 2 soft bell walk
+breakup, divorce, heartbreak, dumped, betrayal | rose slate patches paper box small 2 soft none waddle
+missing someone, i miss you, lonely, loneliness, alone | blue amber fade fuzz loaf small 4 soft ears walk
+sad, sadness, crying, tears, depressed, unhappy | blue slate fade wet drop middling 2 soft raincloud slither
+grief, funeral, died, death, loss, mourning, cemetery | navy slate fade wet lump big 4 soft none slither
+angry, anger, furious, rage, argument, fight, shouting | red black patches smooth ball small 4 narrow spikes scuttle
+annoyed, irritated, frustrated, complaint, rude | rust red stripes smooth ball small 6 narrow spikes scuttle
+anxiety, anxious, worried, nervous, stress, panic, overwhelmed | yellow violet spots fuzz star small 8 wide antenna scuttle
+fear, scared, afraid, terrified, horror | black white patches fuzz tall small 4 wide none scuttle
+embarrassed, shame, awkward, guilt, sorry, regret | rose brown patches smooth lump small 2 soft none waddle
+jealous, envy, greed, selfish | green lime stripes smooth tall small 2 narrow spikes walk
+happy, joy, happiness, delighted, cheerful, smile, excited | yellow pink freckles glow ball small 2 wide wings hop
+hope, optimism, faith, looking forward, courage | yellow white fade glow drop tiny 2 wide wings float
+proud, pride, confident, brave, achievement | gold teal plain smooth tall small 2 soft crown walk
+calm, peace, peaceful, relaxed, meditation, content, quiet | white sky plain cloud loaf middling 4 sleepy leaf walk
+bored, boredom, nothing, nothing much, ordinary day, meh | grey sand plain stone lump small 2 sleepy none waddle
+grateful, thankful, kindness, kind stranger, generosity | gold rose fade glow ball small 2 soft flower roll
+confused, lost, chaos, mess, random, nonsense | lime violet checks fuzz star small 7 wide antenna hop
+secret, lie, gossip, rumour, surprise | violet teal fade fuzz ball small 4 narrow key slither
+present, gift, birthday, christmas, celebration | red green freckles glow box middling 4 wide crown waddle
+new year, fireworks, festival, carnival | violet gold freckles glow star middling 6 wide flame hop
+war, soldier, gun, tank, army, violence | brown moss patches stone lump middling 4 soft none walk
+politics, election, government, news, president, protest | navy red stripes smooth tall middling 2 narrow bell walk
+law, police, prison, crime, parking ticket | yellow black checks paper flat small 4 narrow none scuttle
+science, physics, experiment, laboratory, chemistry | teal lime spots glass drop small 3 wide steam walk
+maths, number, algebra, geometry, statistics | blue gold checks metal box small 4 narrow none hop
+philosophy, existence, meaning of life, time passing, thinking | slate violet rings glass ball middling 1 wide none float
+language, word, letter, alphabet, grammar | cream black freckles paper flat small 3 narrow tail walk
+artificial intelligence, ai, algorithm, code, programming, bug in my code | slate lime checks glow box small 6 wide antenna scuttle
+history, ancient, egypt, rome, fossil, archaeology | sand rust stripes stone tower middling 4 sleepy crown walk
+electricity, battery, plug, cable, charger | yellow slate stripes metal long small 4 wide antenna scuttle
+plastic, rubbish, bin, litter, recycling | grey lime patches paper lump small 3 narrow cap waddle
+old, ageing, getting old, wrinkles, retirement | grey rust patches stone lump small 4 narrow none walk
+silence, emptiness, void, black hole, nothingness | black white rings glass ball middling 0 wide none float
+glass, mirror, ice cube, bottle, broken glass | sky white plain glass star small 5 wide spikes scuttle
+paper, letter in the post, envelope, origami, newspaper, card | white sky plain paper flat tiny 2 wide sail drift
+toy, doll, lego, teddy, trampoline, playground, slide | red yellow checks smooth box small 4 wide none hop
+box, parcel, suitcase, bag, packing, luggage | brown amber patches paper box small 4 soft none walk
+spoon, fork, knife, plate, mug, pan, kettle | slate white plain metal drop tiny 2 wide steam waddle
+umbrella, tent, camping, raincoat | teal red stripes paper drop small 3 soft umbrella hop
+red | red red plain smooth ball small 2 wide none hop
+blue | blue blue plain smooth ball small 2 soft none hop
+green | green green plain smooth ball small 2 soft none hop
+yellow | yellow yellow plain smooth ball small 2 wide none hop
+purple, violet, lavender | violet violet plain smooth ball small 2 soft none hop
+pink, magenta | pink pink plain smooth ball small 2 wide none hop
+black | black black plain smooth ball small 2 narrow none hop
+white | white white plain smooth ball small 2 soft none hop
+brown | brown brown plain smooth ball small 2 sleepy none hop
+turquoise, teal, cyan | teal teal plain smooth ball small 2 soft none hop
+grey, gray, silver | grey slate plain metal ball small 2 sleepy none hop
+tiny, small, little, miniature | cream sand plain fuzz ball tiny 2 wide none hop
+huge, giant, enormous, massive, big | slate blue plain stone lump big 4 soft none walk

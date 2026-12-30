@@ -1,0 +1,15 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#cfe3ea}canvas{display:block}</style><script type=module>
+import * as T from './vendor/three.js'; import {loadWords,genomeOf,cross} from './js/genome.js'; import {Creature} from './js/creature.js';
+const q=new URLSearchParams(location.search); await loadWords();
+const list=(q.get('t')||'missed the bus this morning|a lighthouse|thunder|a jellyfish|the sea|my cat biscuit|grief|a paper boat|garlic|spider in the bath|coffee|a dragon who is scared of fire|disco|a cactus|a lamp|snail').split('|');
+const R=new T.WebGLRenderer({antialias:true});R.setPixelRatio(+q.get('dpr')||1);R.setSize(innerWidth,innerHeight);R.toneMapping=T.ACESFilmicToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;document.body.append(R.domElement);
+const s=new T.Scene();s.background=new T.Color('#cfe3ea');const cols=+q.get('c')||Math.ceil(Math.sqrt(list.length*1.8)),rows=Math.ceil(list.length/cols);
+const cam=new T.PerspectiveCamera(22,innerWidth/innerHeight,.1,100);const D=+q.get('d')||Math.max(cols*1.75/innerWidth*innerHeight,rows*1.6)*2.75;cam.position.set(0,D*.42+.4,D);cam.lookAt(0,.45,0);
+const env=new T.Scene();env.background=new T.Color('#bcd4e6');const e1=new T.Mesh(new T.SphereGeometry(3),new T.MeshBasicMaterial({color:new T.Color(8,7,5)}));e1.position.set(8,12,6);env.add(e1);const fl=new T.Mesh(new T.CircleGeometry(30),new T.MeshBasicMaterial({color:'#7d8a5a'}));fl.rotation.x=-1.57;fl.position.y=-3;env.add(fl);s.environment=new T.PMREMGenerator(R).fromScene(env,.03).texture;s.environmentIntensity=.55;
+const L=new T.DirectionalLight('#fff0d8',2.6);L.position.set(4,7,5);L.castShadow=true;L.shadow.mapSize.set(2048,2048);const w=cols*1.2;Object.assign(L.shadow.camera,{left:-w,right:w,top:w,bottom:-w,far:30});s.add(L);
+const g=new T.Mesh(new T.PlaneGeometry(60,60),new T.MeshStandardMaterial({color:'#9cbf74',roughness:1}));g.rotation.x=-1.5708;g.receiveShadow=true;s.add(g);
+const t0=performance.now();const cs=list.map((t,i)=>{const G=genomeOf(t);const c=new Creature(G);c.place((i%cols-(cols-1)/2)*1.9,(Math.floor(i/cols)-(rows-1)/2)*3.2);c.yaw=c.yawT=+q.get('yaw')||0;c.look=new T.Vector3(0,D*.4,D);c.name=t;s.add(c.root);return c});
+if(q.get('walk'))cs.forEach(c=>c.goTo(c.pos.x+1,c.pos.z+.6));if(q.get('sleep'))cs.forEach(c=>c.sleepT=c.asleep=1);if(q.get('talk'))cs.forEach(c=>c.talkT=.8);if(q.get('laugh'))cs.forEach(c=>c.do('laugh'));
+window.build=performance.now()-t0;window.cs=cs;window.noon={render(n=1,dt=1/30){for(let i=0;i<n;i++)cs.forEach(c=>c.update(dt));R.render(s,cam)}};noon.render(20);document.title='b'+Math.round(build);
+if(!q.has('hold')){let p=performance.now();(function f(n){noon.render(1,(n-p)/1e3);p=n;requestAnimationFrame(f)})(p)}
+</script>
