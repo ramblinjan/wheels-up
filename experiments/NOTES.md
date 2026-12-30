@@ -20,3 +20,9 @@ Both run on GitHub's machines ("Explore" workflow), pushed by `request.json`.
 **Whole pages.** "Opens and reacts" on the first try: Gemma 4 E2B 8 of 8; Qwen2.5 Coder 7B 3 of 8; LFM2.5 8B 1 of 8. But looking at them with eyes, a page that passes can still be a brown rectangle. Small models can write rules. They can't be trusted to make something beautiful from nothing.
 
 **Bodies** (`bodies.js`, `bodies.jpg`). So the beauty has to come from me and the rules from the model. One world, the same things in it, drawn five ways: lights on black water, cut paper, a comic, pure type, a working drawing. It stops looking like the same project at once. The model only has to choose the body, which it can't get wrong.
+
+**What exists already** (30 December 2026)
+- Software that rewrites itself: [EVOLV](https://github.com/ghazy2001/EVOLV) grows its own panels and tools and even "dreams" when idle. It is a workspace for an agent, with full access to the machine. Wabi makes and remixes small apps when asked.
+- Diaries that become worlds: [City of You](https://devpost.com/software/city-of-you) scores entries in four categories and adds buildings. RPG Diary turns them into a story. The day becomes points or pictures, not rules.
+- Sentences that become rules: [Real-Time World Crafting](https://arxiv.org/abs/2510.16952) (spells), [IF:CARGO](https://arxiv.org/pdf/2608.12195) (puzzles, large cloud model). Designed levels and spells, not one lifelong world.
+- Not found: a world whose *rules* are made from what happened to you, on your own device, adding up until it is a different kind of thing for each person. (Not finding it isn't proof.)
