@@ -17,7 +17,7 @@ button:hover{color:#fff;background:#f0e2c614}
 button[aria-pressed=true]{color:var(--gold)}
 :focus-visible{outline:1px solid var(--gold);outline-offset:1px}
 #menu{position:fixed;right:calc(var(--pad) - 11px);top:calc(var(--pad) - 10px + env(safe-area-inset-top));display:flex;flex-wrap:wrap;justify-content:flex-end;max-width:72vw}
-#panel{position:fixed;right:var(--pad);top:calc(var(--pad) + 46px);width:min(390px,calc(100vw - 2*var(--pad)));max-height:calc(100vh - 290px);max-height:calc(100dvh - 290px);overflow:auto;background:#120e0ae8;padding:20px 22px;border-radius:6px;scrollbar-width:thin}
+#panel{position:fixed;right:var(--pad);top:calc(var(--pad) + 46px);width:min(390px,calc(100vw - 2*var(--pad)));max-height:calc(100vh - 262px);max-height:calc(100dvh - 262px);overflow:auto;background:#120e0ae8;padding:20px 22px;border-radius:6px;scrollbar-width:thin}
 #panel h2{font:500 26px/1.1 Cormorant,serif;margin-bottom:10px}
 #panel p{margin:0 0 .8em}#panel small{color:var(--dim);font-size:15px;line-height:1.35;display:block}
 #panel ul{list-style:none;padding:0;margin:0 0 .8em}#panel li button{padding:5px 0;text-align:left;white-space:normal;color:var(--gold)}
@@ -46,5 +46,5 @@ body.calm header,body.calm footer,body.calm #menu{opacity:0}
  #keys{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#keys>div{display:flex}#when i{margin-left:0;flex-basis:100%}
  footer{padding-top:40px}
 }
-@media(max-height:480px){#line{font-size:17px}#year{height:36px}footer{padding-top:20px}}
+@media(max-height:480px){#panel{z-index:5;top:52px;max-height:calc(100dvh - 62px);background:#120e0af5}#line{font-size:17px}#year{height:36px}footer{padding-top:20px}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}

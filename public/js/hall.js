@@ -27,7 +27,7 @@ export function makeHall(pl) {
   const shared = {
     uShift: { value: new T.Vector2() }, uTime: { value: 0 }, uSun: { value: new T.Vector3(0, 1, 0) }, uTint: { value: new T.Color(1, .93, .8) }, uPower: { value: 1 },
     uMoonOff: { value: new T.Vector3(9999, 0, 0) }, uPhase: { value: new T.Vector3(0, 0, -1) }, uAp: { value: 1 },
-    uV: { value: Array.from({ length: NV }, () => new T.Vector4()) }, uAmb: { value: 0 }, uSky: { value: new T.Color(.3, .5, .9) }, uDust: { value: 1 }, uPx: { value: 1 / 900 },
+    uV: { value: Array.from({ length: NV }, () => new T.Vector4()) }, uAmb: { value: 0 }, uSky: { value: new T.Color(.3, .5, .9) }, uDust: { value: 1 }, uNear: { value: 6 }, uPx: { value: 1 / 900 },
   };
   // --- walls, floor, ceiling
   const inside = new T.ShaderMaterial({
@@ -45,7 +45,7 @@ export function makeHall(pl) {
       float e=0.;for(int i=0;i<${NV};i++){vec3 d=vec3(uV[i].x,0.,uV[i].y)-p;float r2=dot(d,d)+.05;vec3 l=d/sqrt(r2);e+=uV[i].z*max(0.,dot(n,l))*max(0.,-l.y)/(3.1416*r2+uV[i].w);}
       float ao=1.;ao*=.55+.45*smoothstep(0.,1.2,vK<.5?min(min(9.-abs(p.x),4.5-p.z),p.z+20.5):p.y);
       vec3 c=uTint*vec3(1.,.86,.68)*(e*2.6+uAmb*ao);
-      vec3 dd=vec3(-9.,1.2,${f1((DOOR.z0 + DOOR.z1) / 2)})-p;float dr=dot(dd,dd)+.3;vec3 dl=dd/sqrt(dr);c+=uSky*2.2*max(0.,dot(n,dl))*max(0.,-dl.x)/(3.1416*dr);c+=uSky*.0035*ao;
+      vec3 dd=vec3(-9.,1.2,${f1((DOOR.z0 + DOOR.z1) / 2)})-p;float dr=dot(dd,dd)+.3;vec3 dl=dd/sqrt(dr);c+=uSky*2.2*max(0.,dot(n,dl))*max(0.,-dl.x)/(3.1416*dr);c+=(uSky*.0035+vec3(.0030,.0032,.0042))*ao;
       gl_FragColor=vec4(c*alb,1.);}` });
   const pos = [], nor = [], kind = [], idx = [];
   const quad = (a, b, c, d, k) => { const i = pos.length / 3, n = new T.Vector3().crossVectors(new T.Vector3().subVectors(new T.Vector3(...b), new T.Vector3(...a)), new T.Vector3().subVectors(new T.Vector3(...d), new T.Vector3(...a))).normalize(); for (const p of [a, b, c, d]) { pos.push(...p); nor.push(n.x, n.y, n.z); kind.push(k); } idx.push(i, i + 1, i + 2, i, i + 2, i + 3); };
@@ -81,7 +81,7 @@ export function makeHall(pl) {
       float base=texelFetch(tOuter,ivec2(int(cx),0),0).x;float l0=0.;for(int l=0;l<${LANES};l++){int y=int(texelFetch(tLane,ivec2(int(cx),l),0).r*255.+.5);float u=texelFetch(tOuter,ivec2(int(cx),y),0).x;if(abs(p.x-u)>${f1(HOLE)})continue;
         for(int k=0;k<9;k++){int yy=y+k*${LANES};if(yy>=${FH})break;float v=${f1(PITCH)}*(${f1(FH / 2)}-float(yy)-.5);float f=floor((v-p.y)/${f1(STEP)}+.5)-${f1(FIRST)};if(f<0.||f>=${f1(PAGES)})continue;
           if(texelFetch(tFilm,ivec3(int(cx),yy,int(f)),0).r>.5)r=max(r,disc(length(vec2(p.x-u,p.y-v+(f+${f1(FIRST)})*${f1(STEP)})),px));}}return r;}`;
-  const skinGeo = new T.PlaneGeometry(2 * ax, 2 * ROOM.half); const basis = new T.Matrix4().makeBasis(U, V, N);
+  const skinGeo = new T.PlaneGeometry(2 * ax + .06, 2 * ROOM.half + .06); const basis = new T.Matrix4().makeBasis(U, V, N);
   const skin = (off, body, sideMode) => { const m = new T.Mesh(skinGeo, new T.ShaderMaterial({ uniforms: shared, side: sideMode, vertexShader: `varying vec2 vS;varying vec3 vP;void main(){vS=position.xy*1000.;vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
     fragmentShader: `varying vec2 vS;varying vec3 vP;uniform vec3 uTint,uSky,uSun;uniform float uPower,uAmb,uAp;uniform vec4 uV[${NV}];${NOISE}${HOLES}
       const vec3 aU=vec3(1,0,0),aV=vec3(0,${f1(V.y)},${f1(V.z)}),aN=vec3(0,${f1(N.y)},${f1(N.z)});void main(){vec2 fw=fwidth(vS);float px=max(fw.x,fw.y);${body}}` })); m.applyMatrix4(basis); m.position.copy(onSkin(0, 0, off)); group.add(m); return m; };
@@ -113,8 +113,8 @@ export function makeHall(pl) {
       if(uPhase.z>-.999){vec2 q=vQ/R;float x=dot(q,uPhase.xy),y=dot(q,vec2(-uPhase.y,uPhase.x));float e=x-uPhase.z*sqrt(max(0.,1.-y*y));I*=smoothstep(-aa/R,aa/R,e);}
       vec3 alb=vW.y<.01?floorTone(vW.xz):vec3(.6,.42,.28);gl_FragColor=vec4(alb*uTint*(I*uPower*vC*6.),0.);}`, 2);
   const ribbon = new T.PlaneGeometry(2, 1, 1, 1); ribbon.translate(0, .5, 0);
-  const beams = inst(ribbon, `${LAND}uniform float uPx;varying float vX,vY,vI;varying vec3 vW;void main(){vec3 o=ro(),d=rd(uShift);vec4 s=surf(o,d);vec3 b=hit(o,d,s),a=o+d;vec3 p=mix(a,b,position.y),c=cameraPosition-p;float dist=length(c);vec3 dir=normalize(b-a),sd=normalize(cross(dir,c));float w=mix(.006,.034,position.y),m=dist*uPx*1.1;float ww=max(w,m);p+=sd*position.x*ww;vX=position.x;vY=position.y;
-      float g=.72,mu=dot(-dir,-c/dist);float ph=(1.-g*g)/pow(1.+g*g-2.*g*mu,1.5);vI=iL*(w/ww)*(.35+.65*ph)*smoothstep(.15,1.2,dist)/max(.35,length(cross(dir,c/dist)));vW=p;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
+  const beams = inst(ribbon, `${LAND}uniform float uPx,uNear;varying float vX,vY,vI;varying vec3 vW;void main(){vec3 o=ro(),d=rd(uShift);vec4 s=surf(o,d);vec3 b=hit(o,d,s),a=o+d;vec3 p=mix(a,b,position.y),c=cameraPosition-p;float dist=length(c);vec3 dir=normalize(b-a),sd=normalize(cross(dir,c));float w=mix(.006,.034,position.y),m=dist*uPx*1.1;float ww=max(w,m);p+=sd*position.x*ww;vX=position.x;vY=position.y;
+      float g=.72,mu=dot(-dir,-c/dist);float ph=(1.-g*g)/pow(1.+g*g-2.*g*mu,1.5);vI=iL*(w/ww)*(.35+.65*ph)*smoothstep(.05,uNear,dist)/max(.35,length(cross(dir,c/dist)));vW=p;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
     `varying float vX,vY,vI;varying vec3 vW;uniform vec3 uTint;uniform float uPower,uTime,uDust;${NOISE}void main(){float n=vn3(vW*1.3+vec3(uTime*.05,-uTime*.03,uTime*.02))*.7+vn3(vW*5.+vec3(-uTime*.06,uTime*.04,0.))*.5;float I=exp(-vX*vX*4.5)*vI*n*mix(1.6,.7,vY);gl_FragColor=vec4(uTint*uPower*uDust*I*.0125,0.);}`, 5);
 
   // --- brass marks along the meridian line, one for each page, longer at the solstices and the equinox

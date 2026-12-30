@@ -32,8 +32,8 @@ export function makeUI(api) {
   addEventListener('keydown', e => { if (e.target.matches('input,select,textarea')) return; if (e.key === 'Escape') close(); if (e.key === 'h') document.body.classList.toggle('calm'); });
 
   // ---- panels
-  let open = null; const close = () => { panel.hidden = true; if (open) document.querySelector(`[data-panel=${open}]`)?.setAttribute('aria-pressed', false); open = null; };
-  const show = (name, html) => { panel.innerHTML = `<button class="x" aria-label="Close">✕</button>${html}`; panel.hidden = false; panel.scrollTop = 0; panel.querySelector('.x').onclick = close; };
+  let open = null; const close = () => { panel.hidden = true; if (S.obl) { api.tilt(0); api.noonOn(S.j); } api.shift(); if (open) document.querySelector(`[data-panel=${open}]`)?.setAttribute('aria-pressed', false); open = null; };
+  const show = (name, html) => { panel.innerHTML = `<button class="x" aria-label="Close">✕</button>${html}`; panel.hidden = false; panel.scrollTop = 0; api.shift(); panel.querySelector('.x').onclick = close; };
   document.querySelectorAll('[data-panel]').forEach(b => { b.setAttribute('aria-pressed', false); b.onclick = () => { const n = b.dataset.panel; if (open === n) return close(); close(); open = n; b.setAttribute('aria-pressed', true); PANELS[n](); }; });
   let nights = null, ecl = null;
   function moonNights() { // the moon on the meridian, in the dark, outside the sun's range
@@ -60,8 +60,8 @@ export function makeUI(api) {
     crescent() {
       show('crescent', '<h2>Crescents</h2><p>Looking for eclipses…</p>'); setTimeout(() => {
         const l = eclipses(); show('crescent', `<h2>Crescents</h2><p>Each patch of light on the floor is not the shape of a hole. It is a picture of the sun, the way a pinhole camera makes one. It is only round because the sun is.</p><p>So when the moon crosses the sun, the whole floor turns to crescents. These are the next eclipses this roof will see:</p>
-        <ul>${l.map(e => `<li><button data-t="${e.t}">${dateOf(e.t)}, ${timeOf(e.t)}. ${e.cover > .995 ? 'Nearly all' : Math.round(e.cover * 100) + '%'} of the sun’s width covered</button></li>`).join('')}</ul><small>Times are worked out for this building and are good to about a minute. Choose one, then come down close to the floor.</small>`);
-        panel.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { const t = +b.dataset.t; api.run(t - .035, t, 9, 'sun'); api.close(); });
+        <ul>${l.map(e => `<li><button data-t="${e.t}">${dateOf(e.t)}, ${timeOf(e.t)}. ${e.cover > .995 ? 'Nearly all' : Math.round(e.cover * 100) + '%'} of the sun’s width covered</button></li>`).join('')}</ul><small>Times are worked out for this building and are good to about a minute. Choose one to go and look closely.</small>`);
+        panel.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { const t = +b.dataset.t; api.close(); api.at(t, 'sun'); requestAnimationFrame(() => requestAnimationFrame(() => { api.look('close'); api.run(t - .012, t, 10, 'sun'); })); });
       }, 40);
     },
     long() {

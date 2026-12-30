@@ -24,7 +24,7 @@ const bloom = new T.UnrealBloomPass(new T.Vector2(256, 256), .32, .55, 1.1); com
 const out = new T.ShaderPass({ uniforms: { tDiffuse: { value: null }, uE: { value: 1 }, uT: { value: 0 }, uN: { value: 0 } }, vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
   fragmentShader: `varying vec2 v;uniform sampler2D tDiffuse;uniform float uE,uT,uN;float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32+uT);return fract(p.x*p.y);}
   void main(){vec3 c=texture2D(tDiffuse,v).rgb*uE;vec2 q=v-.5;c*=1.-.55*dot(q,q);c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);c=pow(clamp(c,0.,1.),vec3(1./2.2));c+=(h(gl_FragCoord.xy)-.5)*(.012+.02*uN);gl_FragColor=vec4(c,1.);}` }); comp.addPass(out);
-function size() { const w = innerWidth, h = innerHeight; gl.setPixelRatio(quality); gl.setSize(w, h, false); comp.setPixelRatio(quality); comp.setSize(w, h); cam.aspect = w / h; cam.fov = w < h ? 68 : 50; cam.updateProjectionMatrix(); hall.shared.uPx.value = 2 * Math.tan(cam.fov * R / 2) / (h * quality); land.u.uPx.value = quality; ui && ui.size(); }
+function size() { const w = innerWidth, h = innerHeight; gl.setPixelRatio(quality); gl.setSize(w, h, false); comp.setPixelRatio(quality); comp.setSize(w, h); cam.aspect = w / h; cam.fov = Math.max(50, Math.min(108, 2 * Math.atan(Math.tan(32.5 * R) / (w / h)) / R)); cam.updateProjectionMatrix(); hall.shared.uPx.value = 2 * Math.tan(cam.fov * R / 2) / (h * quality); land.u.uPx.value = quality; api.shift(); ui && ui.size(); }
 
 // ---- time
 const DAY = 86400000;
@@ -41,19 +41,21 @@ const api = {
   at(j, body) { Object.assign(S, { mode: 'still', speed: 0, noon: false, force: body, obl: 0 }); S.j = j; },
   run(j0, j1, secs, body) { Object.assign(S, { mode: 'run', noon: false, force: body, end: j1, speed: (j1 - j0) / secs, obl: 0 }); S.j = j0; },
   stop() { if (S.mode !== 'live') S.mode = 'still'; },
-  look, tilt(d) { S.obl = d; }, sound: null,
+  shift() { const w = innerWidth, h = innerHeight; if (!$('#panel').hidden && w > 760) cam.setViewOffset(w, h, Math.min(210, w * .16), 0, w, h); else cam.clearViewOffset(); }, look, tilt(d) { S.obl = d; }, sound: null,
 };
 
 // ---- places to stand
 const pageZ = f => hall.floorZ(f);
-let tween = null, followZ = 0;
+let tween = null, followZ = 0, followX = 0;
+const pageX = () => { const o = S.src; if (!o || S.noon) return 0; return clamp(ROOM.hc * hall.shared.uShift.value.x / GAP / Math.max(.3, N.y - hall.shared.uShift.value.y / GAP * V.y), -5.2, 5.2); };
 const VIEWS = {
-  floor: () => { const z = pageZ(S.page), p = innerWidth < innerHeight; return [[0, p ? 5.8 : 5.5, Math.min(4, z + (p ? 9.5 : 8.6))], [0, 0, z + (p ? 1.2 : 1.5)]]; },
+  floor: () => { const z = pageZ(S.page), p = innerWidth < innerHeight, x = pageX(); return [[x * .6, p ? 5.8 : 5.5, Math.min(4, z + (p ? 9.5 : 8.6))], [x, 0, z + (p ? 1.2 : 1.5)]]; },
   light: () => { const z = pageZ(S.page); return [[2.6, .55, z - 3.2], [-.6, 6.2, -.1]]; },
-  skin: () => { const c = onSkin(-900, -1450, -620), t = onSkin(-560, -1330, 0); return [[c.x, c.y, c.z], [t.x, t.y, t.z]]; },
+  close: () => { const c = hall.shared.uV.value.reduce((a, b) => b.z > a.z ? b : a); return [[c.x + .12, .5, Math.min(4, c.y + .62)], [c.x, 0, c.y]]; },
+  skin: () => { const c = onSkin(-300, -700, -330), t = onSkin(-120, -480, 0); return [[c.x, c.y, c.z], [t.x, t.y, t.z]]; },
   out: () => [[-27, 9.5, 27], [1, 3.8, -4]],
 };
-function look(name, quick) { S.view = name; const [p, t] = VIEWS[name](); const from = cam.position.clone(), ft = ctl.target.clone(), a = inside(from), P = new T.Vector3(...p), Tt = new T.Vector3(...t); followZ = pageZ(S.page);
+function look(name, quick) { S.view = name; const [p, t] = VIEWS[name](); const from = cam.position.clone(), ft = ctl.target.clone(), a = inside(from), P = new T.Vector3(...p), Tt = new T.Vector3(...t); followZ = pageZ(S.page); followX = pageX();
   if (quick || calm) { cam.position.copy(P); ctl.target.copy(Tt); tween = null; }
   else if (a !== inside(P)) { tween = null; const v = $('#veil'); v.style.transitionDuration = '.35s'; v.style.opacity = 1; setTimeout(() => { cam.position.copy(P); ctl.target.copy(Tt); v.style.opacity = 0; }, 380); }
   else tween = { t: 0, from, ft, P, Tt }; ui.view(name); }
@@ -78,19 +80,19 @@ function light(t) {
   h.uShift.value.set(su, sv); h.uSun.value.copy(dir); h.uTime.value = t;
   const thick = Math.exp(-.13 / Math.max(.05, Math.sin(Math.max(alt, .5) * R)));
   if (byMoon) { h.uTint.value.setRGB(.62, .76, 1); h.uPower.value = .30 * Math.pow(ph.lit, .8) * thick; }
-  else { const k = sst(0, 35, alt); h.uTint.value.setRGB(1, .70 + .20 * k, .38 + .32 * k); h.uPower.value = thick * 1.12; }
+  else { const k = sst(0, 35, alt); h.uTint.value.setRGB(1.06, .70 + .18 * k, .36 + .27 * k); h.uPower.value = thick * 1.12; }
   if (!byMoon && sep < sun.sd + moon.sd) { const m = shiftOf(moon); h.uMoonOff.value.set(m[0] - su, m[1] - sv, GAP * Math.tan(moon.sd * R)); } else h.uMoonOff.value.set(9999, 0, 0);
   if (byMoon) { tmp.copy(sunV).addScaledVector(moonV, -sunV.dot(moonV)).normalize(); const x = -tmp.dot(U), y = -tmp.dot(V), l = Math.hypot(x, y) || 1; h.uPhase.value.set(x / l, y / l, Math.cos(ph.elong * R)); } else h.uPhase.value.set(0, 0, -1);
-  h.uAp.value = 1;
+  h.uAp.value = byMoon ? .05 : 1; h.uNear.value = S.view === 'skin' ? .35 : S.view === 'close' ? 1.5 : 6;
   const key = su.toFixed(3) + '|' + sv.toFixed(3) + '|' + h.uPower.value.toFixed(3);
   if (key !== lastKey) { lastKey = key; if (facing) rays(pl, su, sv, hall.buf); else { hall.buf.count = 0; hall.buf.total = 0; } cosFloor = Math.max(0, dir.y); hall.update(hall.buf, su, sv, cosFloor * ecl); }
   // the world outside
   const day = sst(-7, 10, sa), dusk = Math.exp(-(((sa - 1) / 6) ** 2));
-  u.uSun.value.copy(sunV); u.uMoon.value.copy(moonV); u.uMoonSun.value.copy(sunV); u.uEcl.value = ecl; u.uTime.value = calm ? 0 : t; u.uStar.value = sst(-6, -16, sa) * 1.0 + (ecl < .02 ? .6 : 0);
+  u.uSun.value.copy(sunV); u.uKey.value.copy(sunV); u.uMoon.value.copy(moonV); u.uMoonSun.value.copy(sunV); u.uEcl.value = ecl; u.uTime.value = calm ? 0 : t; u.uStar.value = sst(-6, -16, sa) * 1.0 + (ecl < .02 ? .6 : 0);
   const k = sst(0, 30, sa), sl = sst(-1, 4, sa) * ecl; u.uSunCol.value.setRGB(2.3 * sl, (1.2 + .9 * k) * sl, (.55 + 1.15 * k) * sl);
-  const mo = ma > 0 ? .035 * ph.lit * (1 - day) : 0; if (sa < -6 && ma > 0) { u.uSun.value.copy(moonV); u.uSunCol.value.setRGB(mo * .8, mo * .95, mo * 1.3); }
-  u.uSky.value.setRGB(.16 * day + .10 * dusk + .0035, .26 * day + .04 * dusk + .0045, .48 * day + .05 * dusk + .009).multiplyScalar(.25 + .75 * ecl);
-  u.uHaze.value.setRGB(.42 * day + .30 * dusk + .003, .50 * day + .06 * dusk + .004, .60 * day - .10 * dusk + .008).multiplyScalar(.25 + .75 * ecl);
+  const mo = ma > 0 ? .035 * ph.lit * (1 - day) : 0; if (sa < -6 && ma > 0) { u.uKey.value.copy(moonV); u.uSunCol.value.setRGB(mo * .8, mo * .95, mo * 1.3); }
+  u.uSky.value.setRGB(.16 * day + .05 * dusk + .0035, .26 * day + .04 * dusk + .0045, .48 * day + .05 * dusk + .009).multiplyScalar(.25 + .75 * ecl);
+  u.uDusk.value = Math.exp(-(((sa + 5) / 4.2) ** 2)); u.uHaze.value.setRGB(.42 * day + .10 * dusk + .003, .50 * day + .035 * dusk + .004, .60 * day + .03 * dusk + .008).multiplyScalar(.25 + .75 * ecl);
   h.uSky.value.setRGB(.10 * day + .05 * dusk, .20 * day + .02 * dusk, .40 * day).multiplyScalar(ecl);
   S.day = day;
   // the direction the stars have turned
@@ -108,10 +110,10 @@ function frame(now) {
   else if (S.mode === 'run') { S.j += dt * S.speed; if (S.speed > 0 ? S.j > S.end : S.j < S.end) { S.j = S.end; S.mode = 'still'; } }
   light(calm ? 0 : now / 1000);
   if (tween) { tween.t = Math.min(1, tween.t + dt / 1.8); const e = tween.t < .5 ? 4 * tween.t ** 3 : 1 - (-2 * tween.t + 2) ** 3 / 2; cam.position.lerpVectors(tween.from, tween.P, e); ctl.target.lerpVectors(tween.ft, tween.Tt, e); if (tween.t === 1) tween = null; }
-  else if (S.view === 'floor' && S.body) { const z = pageZ(S.page), d = (z - followZ) * (1 - Math.exp(-dt * 5)); followZ += d; ctl.target.z += d; const c = Math.min(4 - cam.position.z, d); cam.position.z += c; } // the page wanders up and down the hall
+  else if (S.view === 'floor' && S.body) { const z = pageZ(S.page), d = (z - followZ) * (1 - Math.exp(-dt * 5)); followZ += d; ctl.target.z += d; const c = Math.min(4 - cam.position.z, d); cam.position.z += c; const x = (pageX() - followX) * (1 - Math.exp(-dt * 3)); followX += x; ctl.target.x += x; cam.position.x = clamp(cam.position.x + x * .6, -8.5, 8.5); } // the page wanders up and down the hall
   ctl.update(); if (cam.position.y < .12) cam.position.y = .12;
   const isIn = inside(cam.position); if (!isIn && cam.position.y < 1) cam.position.y = 1;
-  const want = isIn ? (S.body === 'moon' ? 1.7 : 1.15) : 1.0 / (.06 + .92 * S.day) * .52; expo += (Math.min(want, 9) - expo) * (frames < 3 ? 1 : 1 - Math.exp(-dt * 4)); out.uniforms.uE.value = expo; out.uniforms.uT.value = calm ? 0 : now % 977 / 977; out.uniforms.uN.value = 1 - S.day; bloom.strength = isIn ? .34 : .12;
+  const want = S.view === 'close' && isIn ? .62 : isIn ? (S.body === 'moon' ? 1.7 : 1.3) : 1.0 / (.09 + .89 * S.day) * .52; expo += (Math.min(want, 9) - expo) * (frames < 3 ? 1 : 1 - Math.exp(-dt * 4)); out.uniforms.uE.value = expo; out.uniforms.uT.value = calm ? 0 : now % 977 / 977; out.uniforms.uN.value = 1 - S.day; bloom.strength = isIn ? .34 : .12;
   hall.dots.visible = hall.beams.visible = hall.buf.count > 0;
   comp.render(); ui.frame(dt); if (api.sound) api.sound.frame(S, hall.buf, dt);
   if (!q.has('dpr') && frames > 30 && document.visibilityState === 'visible') { slow = slow * .97 + dt * .03; stats.fps = 1 / slow; if (frames % 120 === 0 && slow > .028 && quality > .6) { quality = Math.max(.6, quality * .8); size(); } } else slow = dt;
@@ -124,6 +126,7 @@ Object.assign(window, { noon: { S, api, cam, ctl, hall, land, stats, render(j) {
 
 // ---- opening
 if (q.has('t')) { api.at(jd(Date.parse(q.get('t')))); S.noon = q.has('noon'); if (S.noon) S.j = noonOf(S.j); light(0); look(q.get('v') || 'floor', true); document.body.className = q.has('bare') ? 'calm' : ''; if (q.has('hold')) { window.__hold = true; frame(performance.now()); } else requestAnimationFrame(frame); }
+else if (location.hash.startsWith('#make=')) { api.live(); S.j = noonOf(S.j); S.mode = 'still'; light(0); look('floor', true); document.body.className = ''; requestAnimationFrame(frame); $('[data-panel=make]').click(); }
 else {
   const n = noonOf(jd(Date.now())), say = s => { const o = $('#open'); o.classList.remove('on'); if (s) setTimeout(() => { o.textContent = s; o.classList.add('on'); }, 900); };
   S.j = n - 13 / 1440; light(0); look('floor', true); S.mode = 'still'; requestAnimationFrame(frame);
