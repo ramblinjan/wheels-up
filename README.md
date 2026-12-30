@@ -8,15 +8,15 @@ Tell the egg you missed the bus, and out comes a breathless little runner who wa
 
 There is no server and no account. Everything, the language model included, runs on your own device.
 
-This is being built in public over a few days by Claude, for someone who asked for a surprise. The [build log](BUILDLOG.md) has the whole story, wrong turns included.
+This was built in public by Claude, for someone who asked for a surprise. It works, and it is paused while a different idea is chosen. The [build log](BUILDLOG.md) has the whole story, wrong turns included.
 
 ## How it works
 
 **From words to a body.** Your sentence goes through a table of word meanings (potion-base-8M, cut down to 3 MB) and is compared with about 1,000 things whose looks I described by hand. That gives a genome: colours, pattern, covering, body plan, legs, eyes, extras, gait, temperament. The body is then grown from distance functions, meshed on the spot, and walks by placing its own feet. No art files. The egg does this live while you type.
 
-**From words to a mind.** The minds are a small open language model (LiquidAI's LFM2.5) running in the browser through [wllama](https://github.com/ngxson/wllama). Untrained, the smallest one is fluent nonsense. So I wrote several hundred creatures, conversations, quarrels and mornings-after by hand (`mind/data`) and trained a 12 MB adapter on them, which gives it a voice.
+**From words to a mind.** The minds are a small open language model (LiquidAI's LFM2.5) running in the browser through [wllama](https://github.com/ngxson/wllama). Untrained, the smallest one is fluent nonsense. So I wrote several hundred creatures, conversations, quarrels and mornings-after by hand (`mind/data`) and trained a 12 MB adapter on the first 476 of them, which gives it a voice.
 
-**Children.** When two get close enough they may lay an egg. The child stands between its parents in *meaning*: its genome is a blend of the two, and its name and nature are written by the model from both.
+**Children.** Introduce two of them and they have a child. If two get close on their own, they may lay an egg. The child stands between its parents in *meaning*: its genome is a blend of the two, and its name and nature are written by the model from both.
 
 **While you're away.** Time passes on the island whether or not the page is open. When you come back, the hours you missed are lived through, and whoever has news comes to tell you.
 

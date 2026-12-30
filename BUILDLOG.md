@@ -4,6 +4,22 @@ Kept as the work happens, mistakes included. Times are UTC. The section called *
 
 ## Next
 
+**Paused at 20:17 on 30 December, on purpose.** Jan sees promise but still "a cute pet app", and wants pitches for a brand new project. Don't continue Daylings, and don't start anything else, until a concept is chosen. The live site stays up and works as it is. The hourly restart task is switched off.
+
+If Daylings is ever picked up again: the live voice (`public/mind/small.gguf`) learned from only the first 476 examples. `mind/data` now holds 810, and no finished adapter has learned from them all. The "Train a mind" workflow may leave 1.2B adapters as an artifact (they expire); nobody has tested one.
+
+### What was learned about small models in the browser
+
+- wllama 4.1 runs a GGUF base model from the Hugging Face CDN plus our own 12 MB LoRA adapter, on a static site. GitHub Pages can't send the headers for multi-threading; the service worker in `public/coi.js` adds them, at the cost of one reload on the first visit.
+- Measured on an M1 MacBook Air (8 GB, Chrome, CPU only): LFM2.5-350M, 229 MB, ready 20 s after asking (nearly all download), 91 to 115 tokens a second, replies in about 0.7 s, page still at 60 frames a second.
+- Untrained, the 350M model rambles and the 1.2B is coherent but bland. A few hundred hand-written examples change the *voice* a great deal in minutes. They don't add sense: the 350M still often fails to answer the question it was asked, and it repeats itself.
+- With 476 examples the held-out loss stopped improving after one epoch. More examples matter more than more training.
+- Training on four CPU cores: 350M at batch 8 takes about 4 s a step. 1.2B took about 14 s a step and was killed at 14 GB of memory.
+- Not tested: a trained 1.2B, any model through WebGPU, a real phone, Safari.
+- 3 MB of static word vectors give instant, private "what is this about" on any device. No model download needed.
+
+### How it was meant to go on
+
 **Building DAYLINGS** (working name). Each day you get one egg. You tell it one thing, about your day or anything at all, and it hatches into that thing, alive: a creature with a body, a temperament, a voice and opinions, living on your small floating island. It is a diary that is alive, and it stays on your device.
 
 How it is meant to work:
@@ -47,3 +63,4 @@ A hall in the desert near Yuma, Arizona (32.7 N, 114.6 W), the sunniest place on
 - **20:11** Mac test (M1, Chrome): 60 frames a second with 13 creatures, words ready 20 s after asking, about 100 tokens a second, replies in under a second. What the small model says is the weak spot. Pixel density never recovered after a stall; fixed.
 - **20:11** Two good questions from Jan: what is the wow factor, and what here has nobody done before? Prior art found while answering: **MoodMons** (a sentence hatches a pixel monster for your day), **GlubLM** (a tiny pet model in the browser), **Kotodama Diary** (words shape a pet). So "a sentence hatches a creature" is taken. What nobody seems to have done is *meaning as heredity*: two ideas have a child that stands between them. That was a feature that turned up in week two. Now it is the end of the first two minutes, and once a day you can introduce any two yourself.
 - **20:15** Training the 1.2B model on a GitHub runner (`mind/request.json` triggers it; the adapters come out as an artifact), while the 350M trains here on 757 examples.
+- **20:17** Paused. Jan: "still a cute pet app, but the progress shows promise". Brought to a clean stop.
