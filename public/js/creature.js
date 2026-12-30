@@ -61,12 +61,12 @@ export class Creature {
   }
   dress() {
     const { g, s, r } = this; this.parts = []; const top = s.top(0, 0), used = {};
-    for (const n of g.parts) {
+    for (const n of [...g.parts].sort((a, b) => ['leaf', 'flower', 'steam'].includes(a) - ['leaf', 'flower', 'steam'].includes(b))) {
       const seed = rng(g.seed + n.length * 7), p = part(n, g, s, seed); if (!p) continue;
       const put = (q, x, y, z, sd = 1) => { q.anchor = new V(x, y, z); q.sd = sd; q.hold = new T.Group(); q.hold.position.copy(q.anchor); q.hold.add(q.g); if (sd < 0) q.hold.scale.x = -1; this.body.add(q.hold); this.parts.push(q); };
       const two = f => { f(p, 1); const o = part(n, g, s, rng(g.seed + n.length * 7)); f(o, -1); };
       const wh = p.where, hi = used.top ? 0.12 : 0;
-      if (wh === 'top') { put(p, used.top ? 0.12 : 0, top - 0.03, used.top ? -0.12 : 0); used.top = 1; }
+      if (wh === 'top') { if (used.top && !['leaf', 'flower', 'steam'].includes(n)) continue; put(p, used.top ? 0.12 : 0, top - 0.03, used.top ? -0.12 : 0); used.top = 1; }
       else if (wh === 'over') put(p, 0, top + (n === 'umbrella' ? 0.62 : 0.55), 0);
       else if (wh === 'sides') two((q, sd) => { const y = s.faceY + (s.H - s.faceY) * 0.62, x = sd * Math.min(0.24, Math.abs(s.side(y, 1)) * 0.72 || 0.15); q.g.rotation.z = -0.28; put(q, x, (s.top(x, 0) || y) - 0.05, 0, sd); });
       else if (wh === 'back') { const y = Math.min(0.4, s.H * 0.4); put(p, 0, y, s.back(y) + 0.04); }
