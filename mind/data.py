@@ -7,8 +7,8 @@ def lines(f):
         if l.strip() and not l.startswith('#'): yield l
 def cards(f='cards'):
     for l in lines(f): yield [x.strip() for x in l.split(' | ')]
-    if f == 'cards':
-        for l in lines('cards2'): p = [x.strip() for x in l.split(' | ')]; yield p[:4] + [''] + p[4:]
+    if f in ('cards', 'kids'):
+        for l in lines(f + '2'): p = [x.strip() for x in l.split(' | ')]; yield p[:4] + [''] + p[4:]
 def card_text(c):
     _, name, what, nature, body, loves, fears, first = c
     return f'Name: {name}\nWhat: {what}\nNature: {nature}\nLoves: {loves}\nFears: {fears}\nSays: {first}'
