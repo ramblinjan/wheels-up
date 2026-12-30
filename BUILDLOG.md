@@ -4,9 +4,28 @@ Kept as the work happens, mistakes included. Times are UTC. The section called *
 
 ## Next
 
-**Direction changed at 19:18 on 30 December.** NOON (below) is stopped, complete enough to run, and kept in the git history under the commit "NOON, as it stood". The new brief: something you want to come back to every day, that makes people say wow, with language models making it feel alive, and that could not have existed a few years ago. Choosing a concept now.
+**Building DAYLINGS** (working name). Each day you get one egg. You tell it one thing, about your day or anything at all, and it hatches into that thing, alive: a creature with a body, a temperament, a voice and opinions, living on your small floating island. It is a diary that is alive, and it stays on your device.
 
-## The idea in one paragraph
+How it is meant to work:
+
+- **Body, instant on any phone.** Your words go through small static word embeddings (potion-base-8M, MIT) and a model trained on trait labels I write, giving a genome: shape, colour, legs, wings, covering, gait. Any phrase works.
+- **Mind.** A small open language model running in the browser through wllama (LFM2.5-350M for phones, 1.2B for desktops), with my own LoRA adapter, trained on examples I write, for the voice. Lines I wrote are the fallback when the model can't run.
+- **Heredity is semantic.** A child sits between its parents in meaning, plus a mutation.
+- **Reasons to come back.** Time passes while you are away. Friendships, quarrels, eggs, requests. Old creatures turn gently into trees and stones, so the island grows out of your history. A wild visitor each day that is the same for everybody.
+
+Plan, in order:
+
+1. Prove the pipeline: tiny LoRA on LFM2.5-350M, converted to GGUF, base plus adapter loaded by wllama in a browser. (Now.)
+2. Write the training examples (`mind/data/cards.txt` first: origin, name, what it is, nature, body, loves, fears, first words), train, compare with the untrained model. Untrained, the 350M rambles and the 1.2B is bland.
+3. Creature body generator and island, replacing NOON in `public/`. The workflow's test step runs NOON tests and must change with it.
+4. Test day one, day two and day ten as seriously as the visuals. Mac and phone sizes.
+5. README, deploy, delete the hourly restart task.
+
+Prior art found so far: villages of language-model characters, drawings that come alive, text-to-creature generators, god games, and one cloud pet with a journal. One quick search each for creatures with heredity through word meanings found nothing, which is not proof.
+
+NOON, the first idea, is stopped and kept in the history under the commit "NOON, as it stood".
+
+## The first idea (NOON) in one paragraph
 
 A hall in the desert near Yuma, Arizona (32.7 N, 114.6 W), the sunniest place on record. Its roof is two perforated metal skins half a metre apart, tilted to match the latitude. A hole in the outer skin and a hole in the inner skin line up for only one position of the sun. So at solar noon the light falling on the floor draws one page: a picture and a sentence. The sun is at a different height each day, so each day has its own page. From December to June the sun climbs and the story runs forward. From June to December it sinks through the same heights, so the same pages come back in reverse. **The story has to work in both directions.** The moon swings a little wider than the sun, but only for a few years in every 18.6. A few pages lie out there, where only moonlight can reach them.
 
@@ -20,3 +39,4 @@ A hall in the desert near Yuma, Arizona (32.7 N, 114.6 W), the sunniest place on
 - **Third idea, kept:** NOON. Prior art I found: digital sundials (patented in 1994; Mojoptix's 3D-printed one), a variant that shows a few words in a day (Customizable Shadow Display), the Sun Cube, and Sun Letter, which shows one short word at one chosen moment. I found nobody who had made a whole book for a whole year, or used the fact that the sun reads everything twice, once in each direction.
 - **19:00 to 19:18** Built it: story, 113 pages of film, the two sheets, the sun and moon (checked against Astropy: within 0.02 degrees), a hall you can walk round, moonlit pages, eclipse crescents, a workshop that makes sheets for your own dates, and a synthesiser. An independent ray tracer read the messages back out of the exported cutting files.
 - **19:18** Jan peeked. "An interesting experience", but not something to engage with, or come back to every day. Fair: I had built something to admire. Changing course.
+- **19:27** Chose Daylings. Tested two small language models without training: neither has a voice worth meeting. Wrote 126 creatures by hand as the first training examples.
