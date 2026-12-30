@@ -41,9 +41,9 @@ export function drawFilm(f) {
   // camera: where the ground is, and where the subject is
   const run = f <= 19 ? 0 : (f - 19) ** 2 * 1.35;                    // distance rolled and flown
   const alt = f <= 27 ? 0 : 1.15 * (f - 27) ** 1.62;                 // height of the aeroplane
-  const under = f < -44 ? (-44 - f) * 7.5 : 0;                       // the view sinks into the earth
+  const under = f < -44 ? 95 * ease((-44 - f) / 7.5) : 0;                       // the view sinks into the earth
   const follow = ramp(f, 14, 26);
-  const planeX = 112 + run, camX = lerp(0, planeX - 88, follow);
+  const planeX = 121 + run, camX = lerp(0, planeX - 88, follow);
   const camY = Math.max(0, alt - lerp(0, 12, ramp(f, 27, 36)));
   const sx = x => x - camX, sy = h => 41 - h + camY - under;
 
@@ -60,6 +60,8 @@ export function drawFilm(f) {
     const s = 1 / (1 + (f - 32) * .22), base = 43;
     for (let k = 0; k < 3; k++) { const y = base - k * 4 * s - 1; for (let x = 0; x < W; x += 1) { const wx = x + camX * (.5 - k * .13); const hill = Math.sin(wx * .045 + k * 2) * 3 + Math.sin(wx * .11 + k) * 1.3; if (k === 2 || (x + k) % (3 + k) === 0) set(x, Math.min(43, y - hill - k * 2)); } }
   }
+  // her shadow, running to keep up
+  if (f >= 28 && f <= 34) { const X = 76 - (f - 28) * 1.5 + (f & 1), Y = 41; for (let x = -3; x <= 3; x++) for (let y = -3; y <= 1; y++) clr(X + x, Y + y); line(X - 3, Y, X + 3, Y); line(X, Y - 1, X + 1, Y - 1); set(X - 3, Y - 1); set(X + 1, Y + 1); set(X - 1, Y + 1); }
   // the sun, met at the top
   if (f > 30 && f <= 44) { const r = lerp(3, 9, ramp(f, 30, 44)); const x = 132, y = lerp(-8, 13, ramp(f, 30, 42)); ring(x, y, r); for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6 + f * .05; line(x + (r + 2) * Math.cos(a), y + (r + 2) * Math.sin(a), x + (r + 4) * Math.cos(a), y + (r + 4) * Math.sin(a)); } }
 
@@ -68,6 +70,7 @@ export function drawFilm(f) {
   const pitch = lerp(0, 9, ramp(f, 25, 30)) * (1 - ramp(f, 38, 44));
   const hx = 48, spin = f > 13;
   const asleep = f < -46, awake = f > 47;
+  const herX = f < -25 ? hx + 30 + Math.sin((f + 25) * .32) * 9 : f < 14 ? lerp(hx + 30, 98, .5 - .5 * Math.cos((f + 25) / 5 * 2.4)) : lerp(98, 112, (f - 14) / 4);
   const place = (pose, isPlane) => {
     let [x, h, a = 0] = pose;
     if (!isPlane) return [hx + x, h, a];
@@ -77,7 +80,11 @@ export function drawFilm(f) {
   if (!awake) for (const [len, a, b, when] of P) {
     const t = ramp(f, when - 2.5, when + 3.5), A = place(a), B = place(b, true);
     const hop = Math.sin(t * Math.PI) * 9;
-    const x = lerp(A[0], B[0], t), h = lerp(A[1], B[1], t) + hop, ang = lerp(A[2], B[2], t) * Math.PI / 180;
+    let x = lerp(A[0], B[0], t), h = lerp(A[1], B[1], t) + hop, ang = lerp(A[2], B[2], t) * Math.PI / 180;
+    if (when <= -18) { // the door: off its frame, into her hands, on to the tail
+      const c = [herX + a[0], a[1] + 10.5, a[2]], p = ramp(f, -26, -23.5), q = ramp(f, -20.5, -17), m = (i, s) => lerp(lerp(A[i], c[i], p), B[i], q) + s;
+      x = m(0, 0); h = m(1, Math.sin(q * Math.PI) * 6); ang = m(2, 0) * Math.PI / 180;
+    }
     if (spin && len === 6 && when > 8) {                             // the propeller, once it turns
       const w = place([13, 13, 0], true), q = f * 1.1 + when; line(sx(w[0]), sy(w[1] - 5 * Math.cos(q)), sx(w[0]), sy(w[1] + 5 * Math.cos(q))); continue;
     }
@@ -108,13 +115,13 @@ export function drawFilm(f) {
   };
   if (!asleep && !awake) {
     if (f < -44) person(hx - 0, 0, 1);
-    else if (f < -25) { const x = hx + 30 + Math.sin((f + 25) * .32) * 9; person(x, 0, f * 1.3); }
-    else if (f < 14) { const u = f / 5.0; const x = lerp(hx + 28, 90, .5 - .5 * Math.cos(u * 2.4)); person(x, 0, f * 1.4, 'up'); }
-    else if (f < 18) person(lerp(hx + 44, 100, (f - 14) / 4), 0, f * 1.4);
+    else if (f < -25) person(herX, 0, f * 1.3);
+    else if (f >= -16 && f <= -13) { const X = 98, Y = sy(1.5); ring(X, Y - .5, 1.2); line(X + 2, Y, X + 9, Y); line(X + 5, Y - 1, X + 6, Y - 1); const z = f & 1; line(X - 1, Y - 6 - z, X + 1, Y - 6 - z); set(X, Y - 5 - z); line(X - 1, Y - 4 - z, X + 1, Y - 4 - z); }
+    else if (f < 18) person(herX, 0, f * 1.4, f < 14 ? 'up' : '');
     else { const s = place([0, 16.5], true); const X = sx(s[0]), Y = sy(s[1]); ring(X, Y - 3, 1.2); set(X, Y - 3); set(X, Y - 1); line(X - 1, Y - 4, X - 5, Y - 4 + (f & 1)); }
   }
   // neighbours
-  if (f > -15 && f < -5) for (let i = 0; i < 3; i++) person(138 + i * 7 + (i & 1), 0, .7 + i);
+  if (f > -15 && f < -5) for (let i = 0; i < 3; i++) person(144 + i * 6 + (i & 1), 0, .7 + i);
   // the bird
   const bird = (X, Y, flap) => { set(X, Y); set(X + 1, Y); line(X, Y, X - 3, Y + (flap ? -2 : 1)); line(X + 1, Y, X + 4, Y + (flap ? -2 : 1)); };
   const perched = (X, Y) => { line(X - 1, Y, X + 2, Y); line(X, Y - 1, X + 2, Y - 1); set(X + 2, Y - 2); set(X + 3, Y - 2); set(X - 2, Y + 1); };
@@ -144,9 +151,9 @@ export function drawFilm(f) {
   }
   // above: somebody left a lamp on
   if (f > 44) {
-    const up = (f - 44) / 12;
+    const up = (f - 44) / 7;
     for (let i = 0; i < 46; i++) { const x = (rnd(i + 3) * W - (f - 44) * (1 + rnd(i) * 2) + 400) % W, y = rnd(i + 90) * 40; set(x, y); if (i % 9 === 0) { set(x + 1, y); set(x - 1, y); set(x, y + 1); set(x, y - 1); } }
-    const cy = lerp(76, 38, ease(up * 1.15)), cx = 84;
+    const cy = lerp(76, 38, ease(up)), cx = 84;
     for (let x = cx - 62; x <= cx + 62; x++) { const b = Math.abs(((x - cx + 62) % 21) - 10) * .32; for (let y = cy - 3 + b; y < PIC; y++) clr(x, y); set(x, cy + b - 1); }
     for (let y = cy - 34; y < cy; y++) for (let x = cx - 24; x < cx + 25; x++) if (y > cy - 17 || Math.abs(x - cx) < (y - cy + 34) * 1.4) clr(x, y);
     const L = (a, b, c, d) => line(cx + a, cy - b, cx + c, cy - d);

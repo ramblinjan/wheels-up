@@ -4,9 +4,7 @@ Kept as the work happens, mistakes included. Times are UTC. The section called *
 
 ## Next
 
-1. Numerical core: story, film frames, the two plates, a simulation of the light. Prove it reads.
-2. Astronomy: sun and moon for the site, checked against an independent library.
-3. The 3D hall. 4. Workshop for making your own. 5. README, sound, tests, polish.
+**Direction changed at 19:18 on 30 December.** NOON (below) is stopped, complete enough to run, and kept in the git history under the commit "NOON, as it stood". The new brief: something you want to come back to every day, that makes people say wow, with language models making it feel alive, and that could not have existed a few years ago. Choosing a concept now.
 
 ## The idea in one paragraph
 
@@ -20,3 +18,5 @@ A hall in the desert near Yuma, Arizona (32.7 N, 114.6 W), the sunniest place on
 - **Second idea, rejected:** a world whose languages evolve by real sound laws. Also exists, and it's good (Umran).
 - Lesson: my first ideas are everybody's first ideas. So I went looking for something odder.
 - **Third idea, kept:** NOON. Prior art I found: digital sundials (patented in 1994; Mojoptix's 3D-printed one), a variant that shows a few words in a day (Customizable Shadow Display), the Sun Cube, and Sun Letter, which shows one short word at one chosen moment. I found nobody who had made a whole book for a whole year, or used the fact that the sun reads everything twice, once in each direction.
+- **19:00 to 19:18** Built it: story, 113 pages of film, the two sheets, the sun and moon (checked against Astropy: within 0.02 degrees), a hall you can walk round, moonlit pages, eclipse crescents, a workshop that makes sheets for your own dates, and a synthesiser. An independent ray tracer read the messages back out of the exported cutting files.
+- **19:18** Jan peeked. "An interesting experience", but not something to engage with, or come back to every day. Fair: I had built something to admire. Changing course.

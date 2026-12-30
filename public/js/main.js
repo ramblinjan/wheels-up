@@ -31,7 +31,7 @@ const DAY = 86400000;
 export const S = { j: jd(Date.now()), mode: 'live', speed: 0, noon: false, body: null, page: 0, total: 0, lat: SITE.lat, view: 'floor', obl: 0 };
 const localMidnight = j => Math.floor(j + SITE.tz / 24 + .5) - .5 - SITE.tz / 24;
 export const noonOf = j => transit(localMidnight(j) + .5 + (-SITE.lon / 360 + SITE.tz / 24));
-const api = {
+const api = { holes: pl.inner.length / 2,
   S, noonOf,
   live() { Object.assign(S, { mode: 'live', speed: 0, noon: false, obl: 0 }); S.j = jd(Date.now()); },
   noonOn(j) { Object.assign(S, { mode: 'still', speed: 0, noon: false }); S.j = noonOf(j); },

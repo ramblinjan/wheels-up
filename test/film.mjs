@@ -1,0 +1,12 @@
+// The rules the pictures and the book have to keep.
+import { build, shine, shiftOf, decOfPage, pageOf, PITCH, LANE, HOLE } from '../public/js/plates.js'; import { W, H } from '../public/js/film.js'; import { LINES, FIRST, LAST } from '../public/js/story.js'; import { textWidth, has } from '../public/js/font.js'; import { jd, sunFrom, transit } from '../public/js/astro.js';
+let bad = 0; const check = (n, ok, x = '') => { console.log(ok ? 'ok  ' : 'FAIL', n, x); if (!ok) bad++; };
+check('every line fits', LINES.every(l => textWidth(l[1]) <= W - 2 && textWidth(l[2]) <= W - 2)); check('every letter exists', LINES.every(l => [...l[1] + l[2]].every(has)));
+const pl = build(), L = new Float32Array(W * H); let lo = 9, stray = 0;
+for (let f = FIRST; f <= LAST; f++) { shine(pl, ...shiftOf({ H: 0, dec: decOfPage(f) }), L); const fr = pl.frames[f - FIRST]; for (let i = 0; i < L.length; i++) if (fr[i]) lo = Math.min(lo, L[i]); else stray = Math.max(stray, L[i]); }
+check('every dot of every page is lit at its own noon', lo > .95, lo.toFixed(3)); check('nothing else is', stray < .45, 'brightest stray dot ' + stray.toFixed(3) + '');
+// any two days of the year: is the page on show always the nearest one, and is it unreadable half an hour later?
+let worst = 1, later = 0, n0 = transit(jd(Date.UTC(2027, 0, 1, 19))); for (let d = 0; d < 365; d += 7) { const t = transit(n0 + d), o = sunFrom(t), fr = pl.frames[Math.round(pageOf(o.dec)) - FIRST]; const on = () => { let a = 0, n = 0; for (let i = 0; i < L.length; i++) if (fr[i]) { a += L[i]; n++; } return a / n; }; shine(pl, ...shiftOf(o), L); worst = Math.min(worst, on()); shine(pl, ...shiftOf(sunFrom(t + 30 / 1440)), L); later = Math.max(later, on()); }
+check('readable at noon all year', worst > .5, worst.toFixed(2)); check('gone half an hour later', later < .2, later.toFixed(2));
+const s = new Set(); let near = 1e9; const I = pl.inner, g = new Map(); for (let i = 0; i < I.length / 2; i++) { const k = (Math.floor(I[2 * i] / 5) + 5000) * 10007 + Math.floor(I[2 * i + 1] / 5) + 5000; for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) for (const q of g.get(k + a * 10007 + b) || []) near = Math.min(near, Math.hypot(I[2 * i] - I[2 * q], I[2 * i + 1] - I[2 * q + 1])); (g.get(k) || g.set(k, []).get(k)).push(i); } void s;
+check('no two holes run together', near > HOLE + 1.5, `closest centres ${near.toFixed(2)} mm, holes ${HOLE} mm`); console.log('holes', pl.outer.length / 2, I.length / 2, 'pitch', PITCH.toFixed(1), 'lane', LANE.toFixed(1)); process.exit(bad ? 1 : 0);

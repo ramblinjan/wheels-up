@@ -70,7 +70,7 @@ export function makeUI(api) {
       r.oninput = up; up();
     },
     how() {
-      show('how', `<h2>How it works</h2><p>The roof is two sheets of steel, half a metre apart. The outer one has 10,240 holes, one for each dot of a picture 160 dots wide. The inner one has 109,455.</p>
+      show('how', `<h2>How it works</h2><p>The roof is two sheets of steel, half a metre apart. The outer one has 10,240 holes, one for each dot of a picture 160 dots wide. The inner one has ${api.holes.toLocaleString("en")}.</p>
       <p>Light only gets in where a hole above and a hole below line up with the sun. At noon each outer hole sees one spot on the inner sheet, and that spot moves as the sun climbs through the year. Drill it or leave it: that is how you write one dot of one page.</p>
       <p>The roof is tilted to match its latitude, so at noon nothing leaks from one page into another. At any other hour the holes read scraps of each other’s pages, and you get stars.</p>
       <p>From December to June the sun climbs, and the story runs one way. Then it sinks through the same heights, and every page comes back in reverse. So the story had to be written to work in both directions.</p>
