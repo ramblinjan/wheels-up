@@ -7,7 +7,8 @@ export const MODELS = {
   small: { name: 'a small mind', mb: 229, url: HF + 'LFM2.5-350M-GGUF/resolve/main/LFM2.5-350M-Q4_K_M.gguf', lora: 'mind/small.gguf', tries: 3 },
   big: { name: 'a bigger mind', mb: 731, url: HF + 'LFM2.5-1.2B-Instruct-GGUF/resolve/main/LFM2.5-1.2B-Instruct-Q4_K_M.gguf', lora: 'mind/big.gguf', tries: 2 },
 };
-export const guess = () => /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || (navigator.deviceMemory || 8) < 8 || (navigator.hardwareConcurrency || 4) < 6 ? 'small' : 'big';
+export const BIG = false;   // the larger adapter is still being trained
+export const guess = () => !BIG || /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || (navigator.deviceMemory || 8) < 8 || (navigator.hardwareConcurrency || 4) < 6 ? 'small' : 'big';
 const im = t => t.map(([r, x]) => `<|im_start|>${r}\n${x}<|im_end|>\n`).join('') + '<|im_start|>assistant\n';
 const persona = (c, k) => `You are ${c.name}, ${c.what}. Hatched from: ${c.text || 'an egg on the island'}. Nature: ${c.nature}. Loves: ${c.loves}. Fears: ${c.fears}.` + (k?.length ? ` Knows: ${k.join('. ')}.` : '');
 const short = c => `${c.name}: ${c.what}. ${c.nature}.`;
