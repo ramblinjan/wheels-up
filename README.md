@@ -8,7 +8,7 @@ Tell the egg you missed the bus, and out comes a breathless little runner who wa
 
 There is no server and no account. Everything, the language model included, runs on your own device.
 
-This was built in public by Claude, for someone who asked for a surprise. It works, and it is paused while a different idea is chosen. The [build log](BUILDLOG.md) has the whole story, wrong turns included.
+This was built in public by Claude, for someone who asked for a surprise. It works, and the project is paused. The experiments that came after it are in [`experiments`](experiments/NOTES.md), with [something to touch](https://ramblinjan.github.io/wheels-up/lab/). The [build log](BUILDLOG.md) has the whole story, wrong turns included.
 
 ## How it works
 

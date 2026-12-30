@@ -4,11 +4,15 @@ Kept as the work happens, mistakes included. Times are UTC. The section called *
 
 ## Next
 
-**Exploring, since 20:20 on 30 December.** Jan wants a brand new project whose very nature changes, until two people's versions look like different projects entirely; engaging, and good for the person. Experiments first, then ideas for Jan to react to, then a build. Read `experiments/NOTES.md` and carry on there. Don't build a full product yet, and leave the front page alone.
+**The whole project is paused, since 23:16 on 30 December, at Jan's word:** "Really interesting experiment... I think we will pause this for now and I will try some new things in a new project." Don't build anything here until Jan asks. Nothing is running and no scheduled task is on. Two things stay live:
 
-Daylings is paused: the live site stays up and works as it is.
+- **Daylings**, the front page. It works as it is.
+- **[Three lives, one seed](https://ramblinjan.github.io/wheels-up/lab/)**, the rough test of the last idea. Nothing links to it.
 
-If Daylings is ever picked up again: the live voice (`public/mind/small.gguf`) learned from only the first 476 examples. `mind/data` now holds 810, and no finished adapter has learned from them all. The "Train a mind" workflow may leave 1.2B adapters as an artifact (they expire); nobody has tested one.
+To pick it up again:
+
+1. *The last idea:* one true thing about your day becomes a law of a blank world, you pick the truest of three, and now and then the world turns into another kind of thing. The brief behind it: the nature of the thing itself changes until two people's versions look like different projects, and it does the person good. Start from `experiments/NOTES.md`. The next question to answer is how forms can mix (an instrument you can lose, a story you can play), because three hand-made ones aren't enough. After that, better requests in return.
+2. *Daylings:* the live voice (`public/mind/small.gguf`) learned from only the first 476 examples. `mind/data` holds 810. The "Train a mind" run 52832102804 finished on all of them with the 1.2B model. Its adapters are in that run's artifacts until GitHub deletes them, and nobody has tried them. `BIG` in `public/js/mind.js` is off until one is tested.
 
 ### What was learned about small models in the browser
 
@@ -68,3 +72,4 @@ A hall in the desert near Yuma, Arizona (32.7 N, 114.6 W), the sunniest place on
 - **20:17** Paused. Jan: "still a cute pet app, but the progress shows promise". Brought to a clean stop.
 - **20:20** Exploring began. A world made of one-sentence laws, and a program that decides each night what to become. Both in `experiments/`.
 - **22:10** Exploring done, ideas brought to Jan with a rough thing to touch at `/lab/`: three invented people, one seed, twelve days, and they end up with a game, an instrument and a story. Waiting for Jan's pick. Findings in `experiments/NOTES.md`.
+- **23:16** Paused by Jan. Late results written down, scheduled tasks off.

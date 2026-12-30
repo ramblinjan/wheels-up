@@ -44,7 +44,11 @@ Both run on GitHub's machines ("Explore" workflow), pushed by `request.json`.
 **Molting** (`natures.js`, live at `/lab/`, not linked from anywhere). Different bodies made the three worlds look like different projects, but they still played alike: things to touch. So a world can now also change what it is *for*. The things and the laws stay. As an instrument, everything is a note where it stands. As a game, the thing you mentioned most is what you catch. As a story, there is no picture at all, and the laws write themselves down as they happen ("The sister has gone as far as it can. The sister grows a little."). After that, the three really do look like different projects.
 - Honest limits: I wrote the three natures and chose who got which. A real version needs many more, and natures that breed (an instrument you can lose, a story you can play), or people will meet each other's worlds again.
 
+**Late results** (in after the ideas went to Jan)
+- *Training a bigger model works somewhat.* LFM2.5 1.2B: 0 of 16 before. After one pass over the 113 laws, 4 of 16 on the first try and 6 of 16 within four. After two passes, 2 and 8. That is still behind the untrained 4B model with good examples in front of it (9 on the first try).
+- *Rewriting itself every night* (`wild.mjs`, Qwen3.5 4B, 36 nights, up to four tries a night): on 28 nights something opened and reacted. So it survives more often than the whole-page test suggested. What it becomes is the trouble. It circles the same few objects for days (stuck valves, a cereal bowl) and drifts into poems about folding paper that aren't programs at all. I read the descriptions only, not the pages: the files are in run 52834666326's artifacts, which this machine couldn't download.
+
 ## Where this leads
 1. **Recommended:** one true thing a day becomes a law; you pick the truest of three; every week or so it molts. Proven in rough form above.
 2. **You write the laws yourself, in any words.** 9 of 16 obeyed with a 2.6 GB model and examples. Good as a power you earn later, not as the start.
-3. **It rewrites itself from nothing every night.** The purest version of the brief. Small models can't do it well yet: most pages break, and the ones that open are ugly.
+3. **It rewrites itself from nothing every night.** The purest version of the brief. Small models can't do it well yet: single pages mostly break, and over the weeks it goes round in circles.
