@@ -28,11 +28,12 @@ export const simto = (a, b) => dot(a, b);
 const STOP = new Set('a an the my your our his her their its i me you we he she they it this that is was were are be been am to of in on at for with and or but so then just very really got get had have has went go going did do does today yesterday day about from by up out as not no all some first finally'.split(' '));
 /** The anchors nearest to a text: the whole text, and each of its words on its own. */
 export function nearest(text, k = 6) {
-  const v = W.vec(text), toks = (text.toLowerCase().match(/[a-z']+/g) || []).filter(t => !STOP.has(t)).slice(0, 24);
-  const tv = toks.map(t => W.vec(t)), score = new Map();
+  const v = W.vec(text), toks0 = text.toLowerCase().match(/[a-z']+/g) || [], toks = toks0.filter(t => !STOP.has(t)).slice(0, 24);
+  const tv = toks.map(t => W.vec(t)), score = new Map(), pad = ' ' + toks0.join(' ') + ' ';
   A.forEach((a, i) => {
     let s = dot(a.v, v);
     if (a.one && toks.length > 1) for (let j = 0; j < tv.length; j++) { const e = toks[j] === a.n || toks[j] === a.n + 's'; const d = e ? 0.86 : dot(a.v, tv[j]) * 0.72; if (d > s) s = d; }
+    if (!a.one && pad.includes(' ' + a.n + ' ')) s = Math.max(s, 0.95);
     score.set(i, s);
   });
   return [...score].sort((x, y) => y[1] - x[1]).slice(0, k).map(([i, s]) => ({ ...A[i], s }));

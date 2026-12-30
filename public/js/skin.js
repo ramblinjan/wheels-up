@@ -10,28 +10,28 @@ const NOISE = `
 float h31(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float dots(vec3 x,float r){vec3 i=floor(x),f=fract(x);float d=9.;for(int a=-1;a<=1;a++)for(int b=-1;b<=1;b++)for(int c=-1;c<=1;c++){vec3 g=vec3(a,b,c);vec3 o=vec3(h31(i+g),h31(i+g+7.1),h31(i+g+13.7));d=min(d,length(g+.15+.7*o-f)-r*(.55+.6*o.x));}return d;}`;
+export const SHELLS = 14;
 const PAT = ['plain', 'stripes', 'spots', 'rings', 'checks', 'patches', 'freckles', 'fade'];
 const SKIN = {
   fuzz: [0.95, 0], smooth: [0.5, 0], wet: [0.1, 0], cloud: [1, 0], paper: [0.95, 0], stone: [0.96, 0], metal: [0.27, 0.85], glass: [0.06, 0], glow: [0.6, 0], moss: [1, 0],
 };
-export const SHELLS = 14;
 export function skin(g, s, shell) {
   const [rough, metal] = SKIN[g.cover], U = {
     uSq: { value: 1 }, uH: { value: s.H }, uTw: { value: 0 }, uPh: { value: 0 }, uAmp: { value: 0 }, uWob: { value: 0 }, uLean: { value: new T.Vector2() }, uTime: shared.uTime, uNight: shared.uNight,
     uC1: { value: new T.Color(g.c1) }, uC2: { value: new T.Color(g.c2) }, uPat: { value: PAT.indexOf(g.pattern) }, uOff: { value: (g.seed % 977) / 31 }, uLong: { value: s.long ? 1 : 0 },
-    uCheek: { value: new T.Vector4() }, uBlush: { value: 0.35 }, uMouth: { value: new T.Vector3() }, uGlow: { value: g.cover === 'glow' ? 1 : g.cover === 'cloud' ? 0.12 : 0 }, uFur: { value: g.cover === 'moss' ? 0.07 : 0.13 }, uFade: { value: 1 }, uFlash: { value: 0 },
+    uCheek: { value: new T.Vector4() }, uBlush: { value: 0.35 }, uMouth: { value: new T.Vector3() }, uGlow: { value: g.cover === 'glow' ? 1 : g.cover === 'cloud' ? 0.12 : 0 }, uFur: { value: g.cover === 'moss' ? 0.07 : 0.13 }, uN: { value: SHELLS }, uFlash: { value: 0 },
   };
   const m = new T.MeshStandardMaterial({ roughness: rough, metalness: metal, flatShading: !shell && (g.cover === 'paper' || g.cover === 'stone') });
   if (g.cover === 'glass') { m.transparent = true; m.envMapIntensity = 1.6; }
   m.customProgramCacheKey = () => 'skin' + (shell ? 'S' : '') + g.cover;
   m.onBeforeCompile = p => {
     Object.assign(p.uniforms, U);
-    p.vertexShader = p.vertexShader.replace('#include <common>', `#include <common>\n${DEFORM}\nvarying vec3 vO; varying vec3 vON; varying float vL; uniform float uFur; uniform vec3 uMouth;`)
+    p.vertexShader = p.vertexShader.replace('#include <common>', `#include <common>\n${DEFORM}\nvarying vec3 vO; varying vec3 vON; varying float vL; uniform float uFur,uN; uniform vec3 uMouth;`)
       .replace('#include <begin_vertex>', `vO=position; vON=normal; vL=0.;
-        ${shell ? `vL=(float(gl_InstanceID)+1.)/${SHELLS}.; float md=smoothstep(.1,.3,distance(position,uMouth)); vec3 q=position+normal*uFur*vL*(.25+.75*md)*(.8+.35*sin(position.x*5.)*sin(position.y*6.)); q.y-=uFur*.45*vL*vL; q.xz-=uLean*vL*vL*.22;` : 'vec3 q=position;'}
+        ${shell ? `vL=(float(gl_InstanceID)+1.)/uN; float md=smoothstep(.1,.3,distance(position,uMouth)); vec3 q=position+normal*uFur*vL*(.25+.75*md)*(.8+.35*sin(position.x*5.)*sin(position.y*6.)); q.y-=uFur*.45*vL*vL; q.xz-=uLean*vL*vL*.22;` : 'vec3 q=position;'}
         vec3 transformed=deform(q);`);
     p.fragmentShader = p.fragmentShader.replace('#include <common>', `#include <common>\n${NOISE}
-      varying vec3 vO; varying vec3 vON; varying float vL; uniform vec3 uC1,uC2; uniform int uPat; uniform float uOff,uLong,uH,uBlush,uGlow,uTime,uNight,uFade,uFlash; uniform vec4 uCheek;
+      varying vec3 vO; varying vec3 vON; varying float vL; uniform vec3 uC1,uC2; uniform int uPat; uniform float uOff,uLong,uH,uBlush,uGlow,uTime,uNight,uFlash; uniform vec4 uCheek;
       vec3 coat(vec3 o){ vec3 p=o+uOff; float y=o.y/uH, m=0.; float ax=mix(o.y,o.z,uLong);
         if(uPat==1) m=smoothstep(-.12,.12,sin(ax*15.+n3(p*3.)*3.5)-.25);
         else if(uPat==2) m=1.-smoothstep(-.02,.03,dots(p*3.6,.3));
