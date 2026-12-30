@@ -9,7 +9,7 @@ export class World {
     this.phone = Math.min(screen.width, screen.height) < 600 || /Mobi|Android/i.test(navigator.userAgent); this.q = opt.q ?? (this.phone ? 0.55 : 1); this.dpr = opt.dpr || Math.min(devicePixelRatio || 1, this.phone ? 2 : 2); this.top = this.dpr; this.s = new T.Scene(); this.cam = new T.PerspectiveCamera(30, 1, 0.1, 120); this.I = new Island(this.s, R, this.q, seed); this.I.cam = this.cam; this.r = rng(seed + 7);
     this.b = new Map(); this.eggs = []; this.dead = []; this.t = 50; this.az = 0.12; this.el = 0.34; this.d = 19; this.at = new V(0, 0.1, 0); this.want = { az: this.az, el: this.el, d: this.d, at: this.at.clone() }; this.focus = null; this.pad = 0; this.padv = 0; this.calm = matchMedia('(prefers-reduced-motion: reduce)').matches; this.ptr = new V(0, 1, 9); this.items = new T.Group(); this.s.add(this.items); this.resize(); this.input(); addEventListener('resize', () => this.resize());
   }
-  resize() { const w = innerWidth, h = innerHeight; this.R.setPixelRatio(this.dpr); this.R.setSize(w, h, false); this.cam.aspect = w / h; this.w = w; this.h = h; this.home = clamp(22 / Math.min(1.25, this.cam.aspect * 1.02), 17.5, 36); if (!this.focus && !this.touched) this.want.d = this.home; this.I.fly.material.uniforms.uPx.value = this.R.getPixelRatio(); }
+  resize() { const w = innerWidth, h = innerHeight; this.R.setPixelRatio(this.dpr); this.R.setSize(w, h, false); this.cam.aspect = w / h; this.w = w; this.h = h; this.home = clamp(22 / Math.min(1.25, this.cam.aspect * 1.02), 17.5, 31); if (!this.focus && !this.touched) this.want.d = this.home; this.I.fly.material.uniforms.uPx.value = this.R.getPixelRatio(); }
   // ---- camera
   input() {
     const c = this.cv, P = new Map(); let moved = 0, pinch = 0;
