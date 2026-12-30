@@ -26,3 +26,17 @@ Both run on GitHub's machines ("Explore" workflow), pushed by `request.json`.
 - Diaries that become worlds: [City of You](https://devpost.com/software/city-of-you) scores entries in four categories and adds buildings. RPG Diary turns them into a story. The day becomes points or pictures, not rules.
 - Sentences that become rules: [Real-Time World Crafting](https://arxiv.org/abs/2510.16952) (spells), [IF:CARGO](https://arxiv.org/pdf/2608.12195) (puzzles, large cloud model). Designed levels and spells, not one lifelong world.
 - Not found: a world whose *rules* are made from what happened to you, on your own device, adding up until it is a different kind of thing for each person. (Not finding it isn't proof.)
+
+**Training.** LFM2.5 350M, taught 113 hand-written laws with nouns swapped (653 pairs): 0 of 16 before, 2 of 16 after. Too small, whatever the training loss says (it looked wonderful: 0.06, because swapped nouns leak between the two halves).
+
+**More whole pages, first try:** Qwen3.5 4B 1 of 8, Qwen3.5 2B 0 of 8, LFM2.5 2.6B 1 of 8. Gemma 4 E2B stays the exception at 8 of 8, on a test that doesn't look at beauty.
+
+**A day becomes a law** (three invented people, twelve days, nobody ever asks for anything)
+- `lives.mjs`: the 4B model writes the law freely, then the code. Failed. "Moles are not a real thing" became "When a student looks at a printed page, the ink turns into helium and floats away." Pretty, and nothing you can do on a screen.
+- `lives2.mjs`: I wrote a grammar (`grammar.js`): 11 kinds of *when*, 17 kinds of *then*, 9 ways to move. All 187 combinations were run and all fire. The program deals 14 random laws made from today's things, and the model only picks the truest. That works, and it is touching:
+  - "Got 31% on the mock. Told nobody." became *When you say something, the mole runs away.*
+  - "Got one note out. The dog left the room." became *When you say something, the dog runs away.*
+  - "I held the phone so his son could say goodbye." became *When you touch where nothing is, the phone repeats the last thing you said.*
+- It costs about 200 tokens a day. That is a few seconds on a laptop's graphics chip.
+- Weak spots: the model picks "night" as the look for everybody; its "law for you tomorrow" is often clumsy, and once got a sad fact wrong (it thought Ines had phoned "the boy"). Colours came out grey, so `bake.mjs` chooses colours and drawings by fixed rules. The three bodies in the lab page are my choice.
+- Better idea for the real thing: show the person the best three and let *them* pick the truest. That fixes the model's mistakes, and choosing what your day really was is the part that does you good.
