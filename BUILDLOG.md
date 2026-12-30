@@ -67,3 +67,4 @@ A hall in the desert near Yuma, Arizona (32.7 N, 114.6 W), the sunniest place on
 - **20:15** Training the 1.2B model on a GitHub runner (`mind/request.json` triggers it; the adapters come out as an artifact), while the 350M trains here on 757 examples.
 - **20:17** Paused. Jan: "still a cute pet app, but the progress shows promise". Brought to a clean stop.
 - **20:20** Exploring began. A world made of one-sentence laws, and a program that decides each night what to become. Both in `experiments/`.
+- **22:10** Exploring done, ideas brought to Jan with a rough thing to touch at `/lab/`: three invented people, one seed, twelve days, and they end up with a game, an instrument and a story. Waiting for Jan's pick. Findings in `experiments/NOTES.md`.

@@ -29,4 +29,4 @@ function draw() {
 const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * VW / r.width, (e.clientY - r.top) * VH / r.height]; }; let held = null, moved = 0;
 cv.onpointerdown = e => { const [a, b] = pt(e); Object.assign(api.pointer, { x: a, y: b, down: true }); held = [...W.things].reverse().find(t => hit(t, a, b)) || null; moved = 0; if (held) { held.held = true; fire('touch', held); fire('touch:' + held.kind, held); } else fire('tap', a, b); };
 cv.onpointermove = e => { const [a, b] = pt(e); if (held) { moved = 1; held.x = a; held.y = b; } Object.assign(api.pointer, { x: a, y: b }); fire('move', a, b); }; window.onpointerup = () => { api.pointer.down = false; if (held) { held.held = false; if (moved) fire('drop', held); held = null; } }; W.tell = s => fire('say', String(s)); window.onkeydown = e => fire('key', e.key);
-W.step = step; W.draw = draw; if (!window.HOLD) (function f() { step(); W.draw(); requestAnimationFrame(f); })();
+W.step = step; W.draw = draw; if (!window.HOLD) (function f() { W.step(); W.draw(); requestAnimationFrame(f); })();
