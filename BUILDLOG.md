@@ -4,7 +4,9 @@ Kept as the work happens, mistakes included. Times are UTC. The section called *
 
 ## Next
 
-**Paused at 20:17 on 30 December, on purpose.** Jan sees promise but still "a cute pet app", and wants pitches for a brand new project. Don't continue Daylings, and don't start anything else, until a concept is chosen. The live site stays up and works as it is. The hourly restart task is switched off.
+**Exploring, since 20:20 on 30 December.** Jan wants a brand new project whose very nature changes, until two people's versions look like different projects entirely; engaging, and good for the person. Experiments first, then ideas for Jan to react to, then a build. Read `experiments/NOTES.md` and carry on there. Don't build a full product yet, and leave the front page alone.
+
+Daylings is paused: the live site stays up and works as it is.
 
 If Daylings is ever picked up again: the live voice (`public/mind/small.gguf`) learned from only the first 476 examples. `mind/data` now holds 810, and no finished adapter has learned from them all. The "Train a mind" workflow may leave 1.2B adapters as an artifact (they expire); nobody has tested one.
 
@@ -64,3 +66,4 @@ A hall in the desert near Yuma, Arizona (32.7 N, 114.6 W), the sunniest place on
 - **20:11** Two good questions from Jan: what is the wow factor, and what here has nobody done before? Prior art found while answering: **MoodMons** (a sentence hatches a pixel monster for your day), **GlubLM** (a tiny pet model in the browser), **Kotodama Diary** (words shape a pet). So "a sentence hatches a creature" is taken. What nobody seems to have done is *meaning as heredity*: two ideas have a child that stands between them. That was a feature that turned up in week two. Now it is the end of the first two minutes, and once a day you can introduce any two yourself.
 - **20:15** Training the 1.2B model on a GitHub runner (`mind/request.json` triggers it; the adapters come out as an artifact), while the 350M trains here on 757 examples.
 - **20:17** Paused. Jan: "still a cute pet app, but the progress shows promise". Brought to a clean stop.
+- **20:20** Exploring began. A world made of one-sentence laws, and a program that decides each night what to become. Both in `experiments/`.
