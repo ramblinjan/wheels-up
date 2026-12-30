@@ -7,6 +7,8 @@ def lines(f):
         if l.strip() and not l.startswith('#'): yield l
 def cards(f='cards'):
     for l in lines(f): yield [x.strip() for x in l.split(' | ')]
+    if f == 'cards':
+        for l in lines('cards2'): p = [x.strip() for x in l.split(' | ')]; yield p[:4] + [''] + p[4:]
 def card_text(c):
     _, name, what, nature, body, loves, fears, first = c
     return f'Name: {name}\nWhat: {what}\nNature: {nature}\nLoves: {loves}\nFears: {fears}\nSays: {first}'
@@ -18,7 +20,7 @@ def short(c): return f'{c[1]}: {c[2]}. {c[3]}.'
 def blocks(f):
     cur = None
     for l in lines(f):
-        head = l.startswith('@') if f == 'talk' else (' ; ' in l and ((' + ' in l) if f == 'pairs' else cur is None or len(cur) > 1))
+        head = l.startswith('@') if f.startswith('talk') else (' ; ' in l and ((' + ' in l) if f.startswith('pairs') else cur is None or len(cur) > 1))
         if head:
             if cur: yield cur
             cur = [l.lstrip('@')]
@@ -32,18 +34,18 @@ def examples():
         a, b = c[0].split(' + ')
         out['child'].append([('user', f'Child of {short(by[a])} And {short(by[b])}'), ('assistant', card_text(c))])
     out['talk'] = []
-    for b in blocks('talk'):
-        n, *k = [x.strip() for x in b[0].split(' ; ', 1)]; k = b[0].split(' ; ')[1:]
+    for b in [*blocks('talk'), *blocks('talk2')]:
+        n = b[0].split(' ; ')[0].strip(); k = b[0].split(' ; ')[1:]
         t = [('system', persona(by[n], '. '.join(x.strip() for x in k)))]
         t += [('user' if l[0] == '>' else 'assistant', l[2:]) for l in b[1:]]
         out['talk'].append(t)
     out['pair'] = []
-    for b in blocks('pairs'):
-        ab, what = b[0].split(' ; ', 1); x, y = ab.split(' + ')
+    for b in [*blocks('pairs'), *blocks('pairs2')]:
+        ab, what = b[0].split(' ; ', 1); x, y = ab.split(' + ')[:2]
         if x not in by or y not in by: continue
         out['pair'].append([('user', f'{short(by[x])}\n{short(by[y])}\nThey {what.strip()}.'), ('assistant', '\n'.join(b[1:]))])
     out['night'] = []
-    L = list(lines('nights'))
+    L = [*lines('nights'), *lines('nights2')]
     for h, t in zip(L[::2], L[1::2]):
         n, ev = h.split(' ; ', 1)
         out['night'].append([('system', persona(by[n])), ('user', f'(Last night: {ev}.)'), ('assistant', t)])

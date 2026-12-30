@@ -38,7 +38,7 @@ def evaluate():
             r[k] = round(tot / n, 3)
     model.train(); return r
 print(len(data), 'examples', sum(len(d[0]) for d in data), 'tokens', flush=True)
-B = 8
+B = int(sys.argv[6]) if len(sys.argv) > 6 else 8
 steps = int(epochs * len(data) / B)
 opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=lr, weight_decay=0.01)
 sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / 10) * max(0.05, 1 - s / steps))
