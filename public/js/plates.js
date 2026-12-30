@@ -23,10 +23,13 @@ export function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let
 
 export function makePlates(frames) {
   const n = W * H, outer = new Float32Array(n * 2), rand = mulberry(1221);
-  for (let x = 0; x < W; x++) {
-    const order = [...Array(LANES).keys()]; for (let i = LANES - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
-    const slack = rand() * (PITCH - LANES * LANE);
-    for (let y = 0; y < H; y++) { const i = y * W + x; outer[2 * i] = (x - W / 2) * PITCH + slack + (order[y % LANES] + .5) * LANE; outer[2 * i + 1] = (H / 2 - y - .5) * PITCH; }
+  // The lane order drifts from column to column by small swaps: neighbours nearly agree, so letters keep their shape at noon,
+  // but across the hall the orders have nothing in common, so no other day's page can assemble itself by accident.
+  const rough = o => { let c = 0; for (let i = 0; i < LANES; i++) c += (o[i] - o[(i + 1) % LANES]) ** 2; return c; };
+  let order = [...Array(LANES).keys()]; for (let i = LANES - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  for (let x = -200; x < W; x++) {
+    for (let t = 0; t < 2; t++) { const a = Math.floor(rand() * (LANES - 1)), m = [...order]; m[order.indexOf(a)] = a + 1; m[order.indexOf(a + 1)] = a; if (rand() < Math.exp((rough(order) - rough(m)) / 14)) order = m; }
+    if (x >= 0) for (let y = 0; y < H; y++) { const i = y * W + x; outer[2 * i] = (x - W / 2) * PITCH + (PITCH - LANES * LANE) / 2 + (order[y % LANES] + .5) * LANE; outer[2 * i + 1] = (H / 2 - y - .5) * PITCH; }
   }
   let count = 0; for (const f of frames) for (let i = 0; i < n; i++) count += f[i];
   const inner = new Float32Array(count * 2), owner = new Int32Array(count), page = new Int8Array(count); let k = 0;
@@ -64,3 +67,15 @@ export function shine(pl, su, sv, light, near) {
   return total;
 }
 export function build() { const frames = []; for (let f = FIRST; f <= LAST; f++) frames.push(drawFilm(f)); return { frames, ...makePlates(frames) }; }
+// Every pair of holes that is letting light through right now: which outer hole, how far off, how much.
+export function rays(pl, su, sv, out) {
+  const { outer, inner, index: { x0, y0, nx, ny, cell, start, items } } = pl, n = outer.length / 2, max = out.pos.length / 2; let k = 0, total = 0;
+  for (let i = 0; i < n; i++) {
+    const x = outer[2 * i] + su, y = outer[2 * i + 1] + sv, cx = Math.floor((x - x0) / cell), cy = Math.floor((y - y0) / cell);
+    for (let b = Math.max(0, cy - 1); b <= Math.min(ny - 1, cy + 1); b++) for (let a = Math.max(0, cx - 1); a <= Math.min(nx - 1, cx + 1); a++) for (let q = start[b * nx + a], e = start[b * nx + a + 1]; q < e; q++) {
+      const h = items[q], dx = inner[2 * h] - x, dy = inner[2 * h + 1] - y, l = pass(Math.hypot(dx, dy));
+      if (l > .004 && k < max) { out.pos[2 * k] = outer[2 * i]; out.pos[2 * k + 1] = outer[2 * i + 1]; out.off[2 * k] = dx; out.off[2 * k + 1] = dy; out.lum[k] = l; out.id && (out.id[k] = i); k++; total += l; }
+    }
+  }
+  out.count = k; out.total = total; return out;
+}
